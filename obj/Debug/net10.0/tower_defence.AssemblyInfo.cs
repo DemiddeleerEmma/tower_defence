@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("tower_defence")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f3f380447f4b20abaa7a6dbc3899b67c842358cc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+795cb85ee58189f35bbbf4ac47f83a8fe481f4bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("tower_defence")]
 [assembly: System.Reflection.AssemblyTitleAttribute("tower_defence")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

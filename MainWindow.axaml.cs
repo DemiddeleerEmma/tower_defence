@@ -1,9 +1,14 @@
 using Avalonia.Controls;
+using Avalonia.Threading;
 
 namespace tower_defence;
 
 public partial class MainWindow : Window
 {
+    private Game game;
+    private MapRenderer mapRenderer = new MapRenderer();
+    private EnemyRenderer enemyRenderer = new EnemyRenderer();
+
     public MainWindow()
     {
         InitializeComponent();
@@ -11,21 +16,28 @@ public partial class MainWindow : Window
         IMapLoader loader = new TextMapLoader();
         Map map = loader.Load(1, "Carte 1", "maps/map1.txt");
 
-        MapRenderer renderer = new MapRenderer();
-        renderer.Draw(map, GameCanvas);
+        Tile spawn = map.FindTileOfType(TileType.Spawn)!;
+        Tile baseTile = map.FindTileOfType(TileType.Base)!;
+        List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
 
-        Tile? spawn = map.FindTileOfType(TileType.Spawn);
-        Tile? baseTile = map.FindTileOfType(TileType.Base);
+        game = new Game(map, path);
 
-        if (spawn != null && baseTile != null)
-        {
-            PathFinder pathFinder = new PathFinder();
-            List<Tile> path = pathFinder.FindPath(map, spawn, baseTile);
-            Title = "Longueur du chemin : " + path.Count;
-        }
-        else
-        {
-            Title = "Erreur : pas de Spawn ou pas de Base dans la carte";
-        }
+        Enemy enemy = new Enemy(1, "Gobelin", "normal");
+        enemy.characteristics(0.1, 5, 20, 10);
+        game.AddEnemy(enemy);
+
+        DispatcherTimer timer = new DispatcherTimer();
+        timer.Interval = TimeSpan.FromMilliseconds(50);
+        timer.Tick += OnTick;
+        timer.Start();
+    }
+
+    private void OnTick(object? sender, EventArgs e)
+    {
+        game.Update();
+
+        GameCanvas.Children.Clear();
+        mapRenderer.Draw(game.Map, GameCanvas);
+        enemyRenderer.Draw(game, GameCanvas);
     }
 }
