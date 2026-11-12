@@ -1,11 +1,21 @@
+namespace tower_defence;
+
 class Enemy
 {
-    public string name, type;
-    public int ID, speed, strength, defense, drop_value;
+    private string name, type;
+    private int id, speed, strength, defense, drop_value;
 
-    public Enemy(int ID, string name, string type)
+    public string Name { get { return name; } }
+    public string Type { get { return type; } }
+    public int Id { get { return id; } }
+    public int Speed { get { return speed; } }
+    public int Strength { get { return strength; } }
+    public int Defense { get { return defense; } }
+    public int DropValue { get { return drop_value; } }
+
+    public Enemy(int id, string name, string type)
     {
-        this.ID = ID;
+        this.id = id;
         this.name = name;
         this.type = type;
         this.speed = 0;
