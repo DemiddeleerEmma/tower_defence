@@ -29,3 +29,13 @@ enum TileType
     Base,
     Grass
 }
+
+private TileType CharToTileType(char c)
+{
+    switch (c)
+    {
+        case 'S': return TileType.Spawn;
+        // à toi de compléter les autres cas...
+        default: return TileType.Buildable;
+    }
+}
