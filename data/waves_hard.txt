@@ -1,0 +1,10 @@
+# delai;ennemi;ennemi;ennemi...
+# Difficile : 8 vagues, beaucoup d'ennemis, délais courts, plus de Trolls
+15;Gobelin;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins
+12;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin
+12;Troll;Gobelin;Gobelin;Gobelin;Gobelin;Troll
+10;Gremlins;Gremlins;Gremlins;Gremlins;Troll;Gremlins;Gremlins;Gremlins;Gremlins;Troll
+10;Troll;Troll;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Troll
+8;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Troll;Troll
+8;Troll;Gobelin;Troll;Gobelin;Troll;Gobelin;Troll;Gremlins;Gremlins;Gremlins;Gremlins
+6;Troll;Troll;Troll;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin;Gobelin;Gobelin;Troll;Troll
