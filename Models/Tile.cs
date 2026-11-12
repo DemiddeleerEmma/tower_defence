@@ -23,19 +23,10 @@ class Tile
 
 enum TileType
 {
+    Grass,
     Path,
     Buildable,
     Spawn,
     Base,
-    Grass
-}
 
-private TileType CharToTileType(char c)
-{
-    switch (c)
-    {
-        case 'S': return TileType.Spawn;
-        // à toi de compléter les autres cas...
-        default: return TileType.Buildable;
-    }
 }

@@ -1,0 +1,7 @@
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\tower_defence.csproj.AssemblyReference.cache
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\Avalonia\Resources.Inputs.cache
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\Avalonia\resources
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\tower_defence.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\tower_defence.AssemblyInfoInputs.cache
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\tower_defence.AssemblyInfo.cs
+C:\Users\emma\OneDrive\Documents\ECAM\Ba3\Q1\Software Engineering\Progra_objet\tower_defence\obj\Debug\net10.0\tower_defence.csproj.CoreCompileInputs.cache
