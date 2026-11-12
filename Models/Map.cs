@@ -1,20 +1,42 @@
+namespace tower_defence;
+
 class Map
 {
-    public string name;
-    public int ID, X_size, Y_size, board;
-    public Map(int ID, string name)
+    private string name;
+    private int id, x_size, y_size;
+    private List<Tile> tiles;
+
+    public string Name { get { return name; } }
+    public int Id { get { return id; } }
+    public int XSize { get { return x_size; } }
+    public int YSize { get { return y_size; } }
+    public List<Tile> Tiles { get { return tiles; } }
+
+    public Map(int id, string name, int x_size, int y_size)
     {
-        this.ID = ID;
+        this.id = id;
         this.name = name;
-        this.X_size = 0;
-        this.Y_size = 0;
-        this.board = 0;
+        this.x_size = x_size;
+        this.y_size = y_size;
+        this.tiles = new List<Tile>();
+
+        for (int y = 0; y < y_size; y++)
+        {
+            for (int x = 0; x < x_size; x++)
+            {
+                tiles.Add(new Tile(x, y, TileType.Grass));
+            }
+        }
     }
-    public void characteristics(int X_size, int Y_size, int board)
+
+    public void SetTileType(int x, int y, TileType type)
     {
-        this.X_size = X_size;
-        this.Y_size = Y_size;
-        this.board = board;
+        foreach (Tile tile in tiles)
+        {
+            if (tile.X == x && tile.Y == y)
+            {
+                tile.Type = type;
+            }
+        }
     }
 }
-
