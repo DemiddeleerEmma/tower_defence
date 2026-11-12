@@ -39,4 +39,28 @@ class Map
             }
         }
     }
+
+
+    public Tile? GetTile(int x, int y)
+    {
+        foreach (Tile tile in tiles)
+        {
+            if (tile.X == x && tile.Y == y)
+            {
+                return tile;
+            }
+        }
+        return null;
+    }
+    public Tile? FindTileOfType(TileType type)
+    {
+        foreach (Tile tile in tiles)
+        {
+            if (tile.Type == type)
+            {
+                return tile;
+            }
+        }
+        return null;
+    }
 }
