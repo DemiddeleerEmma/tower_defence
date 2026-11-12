@@ -1,0 +1,4 @@
+# nom;vitesse;force;defense;or
+Gobelin;0.3;7;20;10
+Troll;0.1;20;50;25
+Gremlins;0.6;3;15;5

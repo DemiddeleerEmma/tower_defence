@@ -6,7 +6,7 @@ namespace tower_defence;
 public partial class MainWindow : Window
 {
     private Game game;
-    private DispatcherTimer timer;                      // ← étape 2 : le timer en champ
+    private DispatcherTimer timer;
     private MapRenderer mapRenderer = new MapRenderer();
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
 
@@ -21,14 +21,15 @@ public partial class MainWindow : Window
         Tile baseTile = map.FindTileOfType(TileType.Base)!;
         List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
 
-        Base playerBase = new Base(1, "Château", 5);     // ← 5 PV pour tester la défaite
+        Base playerBase = new Base(1, "Château", 5);
         game = new Game(map, path, playerBase);
 
-        Enemy enemy = new Enemy(1, "Gobelin", "normal");
-        enemy.characteristics(0.1, 5, 20, 10);
-        game.AddEnemy(enemy);
+        // Chargement des types d'ennemis et création via la factory
+        IEnemyLoader enemyLoader = new TextEnemyLoader();
+        EnemyFactory factory = new EnemyFactory(enemyLoader.Load("data/enemies.txt"));
+        game.AddEnemy(factory.Create("Gremlins"));
 
-        timer = new DispatcherTimer();                   // ← étape 2 : sans "DispatcherTimer" devant
+        timer = new DispatcherTimer();
         timer.Interval = TimeSpan.FromMilliseconds(50);
         timer.Tick += OnTick;
         timer.Start();
@@ -44,7 +45,7 @@ public partial class MainWindow : Window
 
         Title = "Base : " + game.PlayerBase.HitPoint + " PV";
 
-        if (game.IsLost())                               // ← étape 3 : test de défaite
+        if (game.IsLost())
         {
             timer.Stop();
             Title = "Défaite ! La base est détruite.";
