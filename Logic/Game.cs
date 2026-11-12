@@ -74,4 +74,10 @@ class Game
         return current.Y + (next.Y - current.Y) * fraction;
     }
 
+    public bool IsLost()
+    {
+        return playerBase.IsDestroyed();
+    }
+
+
 }
