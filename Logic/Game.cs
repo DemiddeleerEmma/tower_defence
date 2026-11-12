@@ -6,17 +6,20 @@ class Game
     private List<Tile> path;
     private List<Enemy> enemies;
     private Base playerBase;
+    private WaveManager waveManager;
 
     public Map Map { get { return map; } }
     public List<Enemy> Enemies { get { return enemies; } }
     public Base PlayerBase { get { return playerBase; } }
+    public WaveManager WaveManager { get { return waveManager; } }
 
-    public Game(Map map, List<Tile> path, Base playerBase)
+    public Game(Map map, List<Tile> path, Base playerBase, WaveManager waveManager)
     {
         this.map = map;
         this.path = path;
         this.enemies = new List<Enemy>();
         this.playerBase = playerBase;
+        this.waveManager = waveManager;
 
     }
 
@@ -27,6 +30,11 @@ class Game
 
     public void Update()
     {
+        Enemy? newEnemy = waveManager.Update(enemies.Count);
+        if (newEnemy != null)
+        {
+            enemies.Add(newEnemy);
+        }
         List<Enemy> arrived = new List<Enemy>();
 
         foreach (Enemy enemy in enemies)
@@ -78,6 +86,9 @@ class Game
     {
         return playerBase.IsDestroyed();
     }
-
+    public bool IsWon()
+    {
+        return waveManager.IsFinished() && enemies.Count == 0;
+    }
 
 }

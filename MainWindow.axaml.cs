@@ -14,6 +14,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
+        // Carte et chemin
         IMapLoader loader = new TextMapLoader();
         Map map = loader.Load(1, "Carte 1", "maps/map1.txt");
 
@@ -21,14 +22,20 @@ public partial class MainWindow : Window
         Tile baseTile = map.FindTileOfType(TileType.Base)!;
         List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
 
-        Base playerBase = new Base(1, "Château", 5);
-        game = new Game(map, path, playerBase);
-
-        // Chargement des types d'ennemis et création via la factory
+        // Types d'ennemis et factory
         IEnemyLoader enemyLoader = new TextEnemyLoader();
         EnemyFactory factory = new EnemyFactory(enemyLoader.Load("data/enemies.txt"));
-        game.AddEnemy(factory.Create("Gremlins"));
 
+        // Vagues
+        IWaveLoader waveLoader = new TextWaveLoader();
+        List<Wave> waves = waveLoader.Load("data/waves_easy.txt");
+        WaveManager waveManager = new WaveManager(waves, factory, 100);   // 100 ticks = 5 s de préparation
+
+        // Base et jeu
+        Base playerBase = new Base(1, "Château", 1000);                    // 1000 PV pour tester la victoire
+        game = new Game(map, path, playerBase, waveManager);
+
+        // Boucle de jeu
         timer = new DispatcherTimer();
         timer.Interval = TimeSpan.FromMilliseconds(50);
         timer.Tick += OnTick;
@@ -43,12 +50,17 @@ public partial class MainWindow : Window
         mapRenderer.Draw(game.Map, GameCanvas);
         enemyRenderer.Draw(game, GameCanvas);
 
-        Title = "Base : " + game.PlayerBase.HitPoint + " PV";
+        Title = "Vague " + (game.WaveManager.CurrentWave + 1) + " | Base : " + game.PlayerBase.HitPoint + " PV";
 
         if (game.IsLost())
         {
             timer.Stop();
             Title = "Défaite ! La base est détruite.";
+        }
+        else if (game.IsWon())
+        {
+            timer.Stop();
+            Title = "Victoire ! Toutes les vagues ont été repoussées.";
         }
     }
 }
