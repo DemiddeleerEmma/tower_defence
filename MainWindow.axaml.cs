@@ -20,7 +20,8 @@ public partial class MainWindow : Window
         Tile baseTile = map.FindTileOfType(TileType.Base)!;
         List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
 
-        game = new Game(map, path);
+        Base playerBase = new Base(1, "Château", 20);
+        game = new Game(map, path, playerBase);
 
         Enemy enemy = new Enemy(1, "Gobelin", "normal");
         enemy.characteristics(0.1, 5, 20, 10);
@@ -39,5 +40,7 @@ public partial class MainWindow : Window
         GameCanvas.Children.Clear();
         mapRenderer.Draw(game.Map, GameCanvas);
         enemyRenderer.Draw(game, GameCanvas);
+
+        Title = "Base : " + game.PlayerBase.HitPoint + " PV";
     }
 }

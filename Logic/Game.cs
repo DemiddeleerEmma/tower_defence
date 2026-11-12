@@ -5,15 +5,19 @@ class Game
     private Map map;
     private List<Tile> path;
     private List<Enemy> enemies;
+    private Base playerBase;
 
     public Map Map { get { return map; } }
     public List<Enemy> Enemies { get { return enemies; } }
+    public Base PlayerBase { get { return playerBase; } }
 
-    public Game(Map map, List<Tile> path)
+    public Game(Map map, List<Tile> path, Base playerBase)
     {
         this.map = map;
         this.path = path;
         this.enemies = new List<Enemy>();
+        this.playerBase = playerBase;
+
     }
 
     public void AddEnemy(Enemy enemy)
@@ -23,9 +27,22 @@ class Game
 
     public void Update()
     {
+        List<Enemy> arrived = new List<Enemy>();
+
         foreach (Enemy enemy in enemies)
         {
             enemy.Move();
+
+            if (enemy.Progress >= path.Count - 1)
+            {
+                playerBase.TakeDamage(enemy.Strength);
+                arrived.Add(enemy);
+            }
+        }
+
+        foreach (Enemy enemy in arrived)
+        {
+            enemies.Remove(enemy);
         }
 
     }
@@ -56,4 +73,5 @@ class Game
 
         return current.Y + (next.Y - current.Y) * fraction;
     }
+
 }
