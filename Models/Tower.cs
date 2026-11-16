@@ -2,34 +2,48 @@ namespace tower_defence;
 
 class Tower
 {
-    private string name, type;
-    private int id, arrows_per_shot, value;
-    private double fire_rate, damage;
+    private string name;
+    private int x, y;
+    private double range;
+    private int damage, shots_per_fire, cooldown, cost;
+    private int ticks_since_shot;
 
     public string Name { get { return name; } }
-    public string Type { get { return type; } }
-    public int Id { get { return id; } }
-    public int ArrowsPerShot { get { return arrows_per_shot; } }
-    public int Value { get { return value; } }
-    public double FireRate { get { return fire_rate; } }
-    public double Damage { get { return damage; } }
+    public int X { get { return x; } }
+    public int Y { get { return y; } }
+    public double Range { get { return range; } }
+    public int Damage { get { return damage; } }
+    public int ShotsPerFire { get { return shots_per_fire; } }
+    public int Cost { get { return cost; } }
 
-    public Tower(int id, string name, string type)
+    public Tower(string name, int x, int y, double range, int damage, int shots_per_fire, int cooldown, int cost)
     {
-        this.id = id;
         this.name = name;
-        this.type = type;
-        this.fire_rate = 0;
-        this.arrows_per_shot = 0;
-        this.damage = 0;
-        this.value = 0;
+        this.x = x;
+        this.y = y;
+        this.range = range;
+        this.damage = damage;
+        this.shots_per_fire = shots_per_fire;
+        this.cooldown = cooldown;
+        this.cost = cost;
+        this.ticks_since_shot = 0;
     }
 
-    public void characteristics(double fire_rate, int arrows_per_shot, double damage, int value)
+    // Appelée à chaque tick : la tour recharge
+    public void Reload()
     {
-        this.fire_rate = fire_rate;
-        this.arrows_per_shot = arrows_per_shot;
-        this.damage = damage;
-        this.value = value;
+        ticks_since_shot += 1;
+    }
+
+    // La tour a-t-elle fini de recharger ?
+    public bool IsReady()
+    {
+        return ticks_since_shot >= cooldown;
+    }
+
+    // Appelée juste après un tir
+    public void ResetCooldown()
+    {
+        ticks_since_shot = 0;
     }
 }

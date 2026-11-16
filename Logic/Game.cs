@@ -1,3 +1,5 @@
+using tower_defence;
+
 namespace tower_defence;
 
 class Game
@@ -8,12 +10,14 @@ class Game
     private Base playerBase;
     private WaveManager waveManager;
     private int gold;
+    private List<Tower> towers;
 
     public Map Map { get { return map; } }
     public List<Enemy> Enemies { get { return enemies; } }
     public Base PlayerBase { get { return playerBase; } }
     public WaveManager WaveManager { get { return waveManager; } }
     public int Gold { get { return gold; } }
+    public List<Tower> Towers { get { return towers; } }
 
     public Game(Map map, List<Tile> path, Base playerBase, WaveManager waveManager)
     {
@@ -23,6 +27,7 @@ class Game
         this.playerBase = playerBase;
         this.waveManager = waveManager;
         this.gold = 100;
+        this.towers = new List<Tower>();
 
     }
 
@@ -38,22 +43,48 @@ class Game
         {
             enemies.Add(newEnemy);
         }
-        List<Enemy> arrived = new List<Enemy>();
 
+        List<Enemy> arrived = new List<Enemy>();
         foreach (Enemy enemy in enemies)
         {
             enemy.Move();
-
             if (enemy.Progress >= path.Count - 1)
             {
                 playerBase.TakeDamage(enemy.Strength);
                 arrived.Add(enemy);
             }
         }
-
         foreach (Enemy enemy in arrived)
         {
             enemies.Remove(enemy);
+        }
+
+        foreach (Tower tower in towers)
+        {
+            tower.Reload();
+            if (!tower.IsReady())
+            {
+                continue;
+            }
+
+            List<Enemy> inRange = new List<Enemy>();
+            foreach (Enemy enemy in enemies)
+            {
+                if (Distance(tower, enemy) <= tower.Range)
+                {
+                    inRange.Add(enemy);
+                }
+            }
+
+            for (int i = 0; i < tower.ShotsPerFire && i < inRange.Count; i++)
+            {
+                inRange[i].TakeDamage(tower.Damage);
+            }
+
+            if (inRange.Count > 0)
+            {
+                tower.ResetCooldown();
+            }
         }
 
         List<Enemy> dead = new List<Enemy>();
@@ -69,7 +100,6 @@ class Game
         {
             enemies.Remove(enemy);
         }
-
     }
 
     public double GetEnemyX(Enemy enemy)
@@ -77,7 +107,7 @@ class Game
         int index = (int)enemy.Progress;
         if (index >= path.Count - 1)
         {
-            return path[path.Count - 1].X;   // l'ennemi est arrivé : il reste sur la base
+            return path[path.Count - 1].X;
         }
         double fraction = enemy.Progress - index;
         Tile current = path[index];
@@ -90,7 +120,7 @@ class Game
         int index = (int)enemy.Progress;
         if (index >= path.Count - 1)
         {
-            return path[path.Count - 1].Y;   // l'ennemi est arrivé : il reste sur la base
+            return path[path.Count - 1].Y;
         }
         double fraction = enemy.Progress - index;
         Tile current = path[index];
@@ -108,4 +138,15 @@ class Game
         return waveManager.IsFinished() && enemies.Count == 0;
     }
 
+    public void AddTower(Tower tower)
+    {
+        towers.Add(tower);
+    }
+
+    private double Distance(Tower tower, Enemy enemy)
+    {
+        double dx = GetEnemyX(enemy) - tower.X;
+        double dy = GetEnemyY(enemy) - tower.Y;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
 }

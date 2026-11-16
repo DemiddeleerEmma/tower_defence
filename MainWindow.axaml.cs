@@ -9,6 +9,7 @@ public partial class MainWindow : Window
     private DispatcherTimer timer;
     private MapRenderer mapRenderer = new MapRenderer();
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
+    private TowerRenderer towerRenderer = new TowerRenderer();
 
     public MainWindow()
     {
@@ -34,6 +35,7 @@ public partial class MainWindow : Window
         // Base et jeu
         Base playerBase = new Base(1, "Château", 1000);                    // 1000 PV pour tester la victoire
         game = new Game(map, path, playerBase, waveManager);
+        game.AddTower(new Tower("Archers", 5, 1, 2.0, 10, 2, 5, 50));
 
         // Boucle de jeu
         timer = new DispatcherTimer();
@@ -49,7 +51,7 @@ public partial class MainWindow : Window
         GameCanvas.Children.Clear();
         mapRenderer.Draw(game.Map, GameCanvas);
         enemyRenderer.Draw(game, GameCanvas);
-
+        towerRenderer.Draw(game, GameCanvas);
         Title = "Vague " + (game.WaveManager.CurrentWave + 1) + " | Base : " + game.PlayerBase.HitPoint + " PV | Or : " + game.Gold;
 
         if (game.IsLost())
