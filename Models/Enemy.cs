@@ -39,4 +39,16 @@ class Enemy
     {
         progress += speed;
     }
+
+    public void TakeDamage(int damage)
+    {
+        defense -= damage;
+        if (defense < 0)
+            defense = 0;
+    }
+
+    public bool IsDead()
+    {
+        return defense <= 0;
+    }
 }

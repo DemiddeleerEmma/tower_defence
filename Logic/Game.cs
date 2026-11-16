@@ -7,11 +7,13 @@ class Game
     private List<Enemy> enemies;
     private Base playerBase;
     private WaveManager waveManager;
+    private int gold;
 
     public Map Map { get { return map; } }
     public List<Enemy> Enemies { get { return enemies; } }
     public Base PlayerBase { get { return playerBase; } }
     public WaveManager WaveManager { get { return waveManager; } }
+    public int Gold { get { return gold; } }
 
     public Game(Map map, List<Tile> path, Base playerBase, WaveManager waveManager)
     {
@@ -20,6 +22,7 @@ class Game
         this.enemies = new List<Enemy>();
         this.playerBase = playerBase;
         this.waveManager = waveManager;
+        this.gold = 100;
 
     }
 
@@ -49,6 +52,20 @@ class Game
         }
 
         foreach (Enemy enemy in arrived)
+        {
+            enemies.Remove(enemy);
+        }
+
+        List<Enemy> dead = new List<Enemy>();
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy.IsDead())
+            {
+                gold += enemy.DropValue;
+                dead.Add(enemy);
+            }
+        }
+        foreach (Enemy enemy in dead)
         {
             enemies.Remove(enemy);
         }

@@ -50,7 +50,7 @@ public partial class MainWindow : Window
         mapRenderer.Draw(game.Map, GameCanvas);
         enemyRenderer.Draw(game, GameCanvas);
 
-        Title = "Vague " + (game.WaveManager.CurrentWave + 1) + " | Base : " + game.PlayerBase.HitPoint + " PV";
+        Title = "Vague " + (game.WaveManager.CurrentWave + 1) + " | Base : " + game.PlayerBase.HitPoint + " PV | Or : " + game.Gold;
 
         if (game.IsLost())
         {
@@ -62,5 +62,6 @@ public partial class MainWindow : Window
             timer.Stop();
             Title = "Victoire ! Toutes les vagues ont été repoussées.";
         }
+
     }
 }
