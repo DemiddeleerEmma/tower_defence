@@ -75,18 +75,9 @@ class Game
                     inRange.Add(enemy);
                 }
             }
-
-            bool fired = inRange.Count > 0;
-
-            for (int i = 0; i < tower.ShotsPerFire && inRange.Count > 0; i++)
+            if (inRange.Count > 0)
             {
-                Enemy target = tower.Targeting.SelectTarget(tower, inRange, this);
-                target.TakeDamage(tower.Damage);
-                inRange.Remove(target);
-            }
-
-            if (fired)
-            {
+                tower.Attack(inRange, this);
                 tower.ResetCooldown();
             }
         }
