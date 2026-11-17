@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         // Base et jeu
         Base playerBase = new Base(1, "Château", 1000);                    // 1000 PV pour tester la victoire
         game = new Game(map, path, playerBase, waveManager);
-        Tower tower = new ArrowTower(5, 1);
+        Tower tower = new SlowTower(5, 1);
         tower.Targeting = new WeakestTargeting();
         game.AddTower(tower);
         tower.Targeting = new WeakestTargeting();
