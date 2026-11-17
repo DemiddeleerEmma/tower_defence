@@ -39,7 +39,13 @@ public partial class MainWindow : Window
         tower.Targeting = new WeakestTargeting();
         game.AddTower(tower);
         tower.Targeting = new WeakestTargeting();
-        game.AddTower(tower);
+        game.AddTower(new BasicTower(5, 1));
+        tower.Targeting = new WeakestTargeting();
+
+        game.AddTower(new ArrowTower(3, 2));
+        tower.Targeting = new WeakestTargeting();
+
+        game.AddTower(new SlowTower(5, 4));
         // Boucle de jeu
         timer = new DispatcherTimer();
         timer.Interval = TimeSpan.FromMilliseconds(50);
