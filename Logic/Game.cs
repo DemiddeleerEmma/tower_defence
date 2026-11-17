@@ -143,7 +143,7 @@ class Game
         towers.Add(tower);
     }
 
-    private double Distance(Tower tower, Enemy enemy)
+    public double Distance(Tower tower, Enemy enemy)
     {
         double dx = GetEnemyX(enemy) - tower.X;
         double dy = GetEnemyY(enemy) - tower.Y;
