@@ -7,6 +7,7 @@ class Tower
     private double range;
     private int damage, shots_per_fire, cooldown, cost;
     private int ticks_since_shot;
+    private ITargetingStrategy targeting;
 
     public string Name { get { return name; } }
     public int X { get { return x; } }
@@ -15,7 +16,11 @@ class Tower
     public int Damage { get { return damage; } }
     public int ShotsPerFire { get { return shots_per_fire; } }
     public int Cost { get { return cost; } }
-
+    public ITargetingStrategy Targeting
+    {
+        get { return targeting; }
+        set { targeting = value; }
+    }
     public Tower(string name, int x, int y, double range, int damage, int shots_per_fire, int cooldown, int cost)
     {
         this.name = name;
@@ -27,23 +32,23 @@ class Tower
         this.cooldown = cooldown;
         this.cost = cost;
         this.ticks_since_shot = 0;
+        this.targeting = new ClosestToBaseTargeting();
     }
 
-    // Appelée à chaque tick : la tour recharge
+
     public void Reload()
     {
         ticks_since_shot += 1;
     }
 
-    // La tour a-t-elle fini de recharger ?
     public bool IsReady()
     {
         return ticks_since_shot >= cooldown;
     }
 
-    // Appelée juste après un tir
     public void ResetCooldown()
     {
         ticks_since_shot = 0;
     }
+
 }
