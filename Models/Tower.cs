@@ -1,11 +1,11 @@
 namespace tower_defence;
 
-class Tower
+abstract class Tower
 {
     private string name;
     private int x, y;
     private double range;
-    private int damage, shots_per_fire, cooldown, cost;
+    private int damage, cooldown, cost;
     private int ticks_since_shot;
     private ITargetingStrategy targeting;
 
@@ -14,27 +14,30 @@ class Tower
     public int Y { get { return y; } }
     public double Range { get { return range; } }
     public int Damage { get { return damage; } }
-    public int ShotsPerFire { get { return shots_per_fire; } }
     public int Cost { get { return cost; } }
     public ITargetingStrategy Targeting
     {
         get { return targeting; }
         set { targeting = value; }
     }
-    public Tower(string name, int x, int y, double range, int damage, int shots_per_fire, int cooldown, int cost)
+
+    public abstract string Color { get; }
+    public abstract string Symbol { get; }
+
+    protected Tower(string name, int x, int y, double range, int damage, int cooldown, int cost)
     {
         this.name = name;
         this.x = x;
         this.y = y;
         this.range = range;
         this.damage = damage;
-        this.shots_per_fire = shots_per_fire;
         this.cooldown = cooldown;
         this.cost = cost;
         this.ticks_since_shot = 0;
         this.targeting = new ClosestToBaseTargeting();
     }
 
+    public abstract void Attack(List<Enemy> inRange, Game game);
 
     public void Reload()
     {
@@ -50,5 +53,4 @@ class Tower
     {
         ticks_since_shot = 0;
     }
-
 }
