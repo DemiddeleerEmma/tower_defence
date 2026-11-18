@@ -6,7 +6,7 @@ class EnemyFactory
 
     public EnemyFactory(List<EnemyType> types)
     {
-        this.types = types;
+        this.types = new List<EnemyType>(types);
     }
 
     public Enemy Create(string name)
