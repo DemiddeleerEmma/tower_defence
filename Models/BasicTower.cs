@@ -14,6 +14,7 @@ class BasicTower : Tower
         Enemy target = Targeting.SelectTarget(this, inRange, game);
         target.TakeDamage(Damage);
     }
+
     protected override void ApplyUpgrade()
     {
         IncreaseDamage(5);

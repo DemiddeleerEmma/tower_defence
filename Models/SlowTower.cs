@@ -4,7 +4,6 @@ class SlowTower : Tower
 {
     private double slow_factor;
 
-    public double SlowFactor { get { return slow_factor; } }
     public override string Color { get { return "#00CED1"; } }
     public override string Symbol { get { return "S"; } }
 

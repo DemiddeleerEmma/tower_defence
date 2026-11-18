@@ -4,7 +4,6 @@ class ArrowTower : Tower
 {
     private int shots_per_fire;
 
-    public int ShotsPerFire { get { return shots_per_fire; } }
     public override string Color { get { return "#4169E1"; } }
     public override string Symbol { get { return "A"; } }
 
@@ -15,7 +14,7 @@ class ArrowTower : Tower
 
     public override void Attack(List<Enemy> inRange, Game game)
     {
-        for (int i = 0; i < ShotsPerFire && inRange.Count > 0; i++)
+        for (int i = 0; i < shots_per_fire && inRange.Count > 0; i++)
         {
             Enemy target = Targeting.SelectTarget(this, inRange, game);
             target.TakeDamage(Damage);
