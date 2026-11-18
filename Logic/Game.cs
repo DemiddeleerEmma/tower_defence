@@ -11,6 +11,7 @@ class Game
     private WaveManager waveManager;
     private int gold;
     private List<Tower> towers;
+    private int kill_points;
 
     public Map Map { get { return map; } }
     public List<Enemy> Enemies { get { return enemies; } }
@@ -18,6 +19,7 @@ class Game
     public WaveManager WaveManager { get { return waveManager; } }
     public int Gold { get { return gold; } }
     public List<Tower> Towers { get { return towers; } }
+    public int KillPoints { get { return kill_points; } }
 
     public Game(Map map, List<Tile> path, Base playerBase, WaveManager waveManager)
     {
@@ -28,6 +30,7 @@ class Game
         this.waveManager = waveManager;
         this.gold = 100;
         this.towers = new List<Tower>();
+        this.kill_points = 0;
 
     }
 
@@ -88,6 +91,7 @@ class Game
             if (enemy.IsDead())
             {
                 gold += enemy.DropValue;
+                kill_points += enemy.DropValue;
                 dead.Add(enemy);
             }
         }

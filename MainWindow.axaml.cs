@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private MapRenderer mapRenderer = new MapRenderer();
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
     private TowerRenderer towerRenderer = new TowerRenderer();
+    private ScoreCalculator scoreCalculator = new ScoreCalculator();
 
     // Case sélectionnée par le joueur (-1 = aucune)
     private int selectedX = -1;
@@ -85,7 +86,7 @@ public partial class MainWindow : Window
         // Panneaux d'information
         int wave = Math.Min(game.WaveManager.CurrentWave + 1, game.WaveManager.TotalWaves);
         WaveText.Text = "Vague " + wave + " / " + game.WaveManager.TotalWaves;
-        GoldText.Text = "Argent : " + game.Gold;
+        GoldText.Text = "Argent : " + game.Gold + "\nScore : " + scoreCalculator.Compute(game, 1);
         BaseHealthBar.Value = game.PlayerBase.HitPoint;
         UpdateSelectionText();
 
