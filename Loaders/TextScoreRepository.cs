@@ -6,11 +6,12 @@ class TextScoreRepository : IScoreRepository
 
     public TextScoreRepository()
     {
-        string folder = System.IO.Path.Combine(
+        // dossier utilisateur : les scores survivent aux recompilations
+        string folder = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "tower_defence");
         Directory.CreateDirectory(folder);
-        this.path = System.IO.Path.Combine(folder, "scores.txt");
+        this.path = Path.Combine(folder, "scores.txt");
     }
 
     public void Save(HighScore highScore)
@@ -35,6 +36,7 @@ class TextScoreRepository : IScoreRepository
             {
                 continue;
             }
+
             string[] parts = line.Split(';');
             int score = int.Parse(parts[0]);
             string difficulty = parts[1].Trim();
@@ -42,7 +44,6 @@ class TextScoreRepository : IScoreRepository
             string date = parts[3].Trim();
 
             scores.Add(new HighScore(score, difficulty, map_name, date));
-
         }
 
         scores.Sort();
@@ -53,4 +54,3 @@ class TextScoreRepository : IScoreRepository
         return scores;
     }
 }
-

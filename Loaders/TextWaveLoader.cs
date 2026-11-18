@@ -19,7 +19,7 @@ class TextWaveLoader : IWaveLoader
             int spawn_delay = int.Parse(parts[0]);
 
             List<string> enemy_names = new List<string>();
-            for (int i = 1; i < parts.Length; i++)
+            for (int i = 1; i < parts.Length; i++)   // parts[0] est le déla
             {
                 enemy_names.Add(parts[i].Trim());
             }
