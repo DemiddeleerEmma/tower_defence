@@ -1,8 +1,11 @@
 # delai;ennemi;ennemi;ennemi...
-# Moyen : 6 vagues, plus d'ennemis, délais moyens
-20;Gobelin;Gobelin;Gobelin;Gobelin
-20;Gobelin;Gobelin;Gremlins;Gremlins;Gremlins;Gremlins
-18;Gobelin;Gobelin;Gobelin;Troll;Gobelin;Gobelin
-15;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin
-15;Troll;Gobelin;Gobelin;Gobelin;Troll;Gremlins;Gremlins;Gremlins
-12;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins;Troll
+25;Gobelin;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+24;Gremlins;Gremlins;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+23;Gremlins;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+22;Gremlins;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+21;Gremlins;Gremlins;Troll;Gremlins;Troll;Gobelin;Gobelin;Gobelin;Troll;Gobelin;Gobelin
+20;Gremlins;Gremlins;Troll;Gremlins;Gremlins;Gobelin;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+19;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+18;Gremlins;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+17;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+16;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin

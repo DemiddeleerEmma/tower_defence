@@ -1,6 +1,9 @@
 # delai;ennemi;ennemi;ennemi...
-# Facile : 4 vagues, peu d'ennemis, délais longs
-30;Gobelin;Gobelin;Gobelin
-30;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins
-25;Gobelin;Gobelin;Gremlins;Gremlins;Gremlins;Gobelin
-25;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins;Troll
+30;Gobelin;Gobelin;Gobelin;Gobelin
+30;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins
+28;Gobelin;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins;Gremlins;Gremlins
+28;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Troll;Gobelin;Gobelin
+25;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin;Gobelin
+25;Gobelin;Gobelin;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin;Gobelin;Troll
+22;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Troll
+22;Troll;Gobelin;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Gobelin;Troll

@@ -1,4 +1,4 @@
 # nom;vitesse;force;defense;or;couleur
-Gobelin;0.3;7;20;10;#DC143C
-Troll;0.1;20;50;25;#4B0082
-Gremlins;0.6;3;15;5;#000000
+Gobelin;0.3;7;20;5;#DC143C
+Troll;0.1;20;50;12;#4B0082
+Gremlins;0.6;3;15;2;#000000

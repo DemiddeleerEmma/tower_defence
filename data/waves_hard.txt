@@ -1,10 +1,13 @@
 # delai;ennemi;ennemi;ennemi...
-# Difficile : 8 vagues, beaucoup d'ennemis, délais courts, plus de Trolls
-15;Gobelin;Gobelin;Gobelin;Gobelin;Gremlins;Gremlins
-12;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin
-12;Troll;Gobelin;Gobelin;Gobelin;Gobelin;Troll
-10;Gremlins;Gremlins;Gremlins;Gremlins;Troll;Gremlins;Gremlins;Gremlins;Gremlins;Troll
-10;Troll;Troll;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Gobelin;Troll
-8;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Troll;Troll
-8;Troll;Gobelin;Troll;Gobelin;Troll;Gobelin;Troll;Gremlins;Gremlins;Gremlins;Gremlins
-6;Troll;Troll;Troll;Gremlins;Gremlins;Gremlins;Gremlins;Gremlins;Gobelin;Gobelin;Gobelin;Gobelin;Troll;Troll
+22;Gobelin;Gobelin;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+21;Gremlins;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Gobelin
+20;Gremlins;Gremlins;Gremlins;Troll;Gremlins;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+19;Gremlins;Gremlins;Troll;Gremlins;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+18;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin
+17;Gremlins;Gremlins;Troll;Troll;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin
+17;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin;Gobelin
+16;Gremlins;Gremlins;Troll;Troll;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin
+15;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin
+14;Gremlins;Troll;Gremlins;Troll;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin
+13;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gremlins;Gobelin;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin
+12;Gremlins;Troll;Gremlins;Troll;Troll;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gremlins;Troll;Gremlins;Gremlins;Troll;Gobelin;Gobelin;Troll;Gobelin;Gobelin
