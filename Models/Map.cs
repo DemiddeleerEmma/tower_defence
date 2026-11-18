@@ -3,18 +3,16 @@ namespace tower_defence;
 class Map
 {
     private string name;
-    private int id, x_size, y_size;
+    private int x_size, y_size;
     private List<Tile> tiles;
 
     public string Name { get { return name; } }
-    public int Id { get { return id; } }
     public int XSize { get { return x_size; } }
     public int YSize { get { return y_size; } }
-    public List<Tile> Tiles { get { return tiles; } }
+    public List<Tile> Tiles { get { return new List<Tile>(tiles); } }
 
-    public Map(int id, string name, int x_size, int y_size)
+    public Map(string name, int x_size, int y_size)
     {
-        this.id = id;
         this.name = name;
         this.x_size = x_size;
         this.y_size = y_size;
@@ -31,15 +29,12 @@ class Map
 
     public void SetTileType(int x, int y, TileType type)
     {
-        foreach (Tile tile in tiles)
+        Tile? tile = GetTile(x, y);
+        if (tile != null)
         {
-            if (tile.X == x && tile.Y == y)
-            {
-                tile.Type = type;
-            }
+            tile.Type = type;
         }
     }
-
 
     public Tile? GetTile(int x, int y)
     {
@@ -52,6 +47,7 @@ class Map
         }
         return null;
     }
+
     public Tile? FindTileOfType(TileType type)
     {
         foreach (Tile tile in tiles)
