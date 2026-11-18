@@ -4,15 +4,15 @@ class PathFinder
 {
     public List<Tile> FindPath(Map map, Tile start, Tile goal)
     {
-        Queue<Tile> q = new Queue<Tile>();
+        Queue<Tile> queue = new Queue<Tile>();
         Dictionary<Tile, Tile?> parent = new Dictionary<Tile, Tile?>();
         parent[start] = null;
-        q.Enqueue(start);
+        queue.Enqueue(start);
 
         Tile? node = null;
-        while (q.Count > 0)
+        while (queue.Count > 0)
         {
-            node = q.Dequeue();
+            node = queue.Dequeue();
             if (node == goal)
             {
                 break;
@@ -22,26 +22,26 @@ class PathFinder
                 if (!parent.ContainsKey(successor))
                 {
                     parent[successor] = node;
-                    q.Enqueue(successor);
+                    queue.Enqueue(successor);
                 }
             }
             node = null;
         }
 
-        List<Tile> res = new List<Tile>();
+        List<Tile> path = new List<Tile>();
         while (node != null)
         {
-            res.Add(node);
+            path.Add(node);
             node = parent[node];
         }
-        res.Reverse();
-        return res;
+        path.Reverse();
+        return path;
     }
 
     private List<Tile> Successors(Map map, Tile node)
     {
         int[,] directions = { { 0, 1 }, { 0, -1 }, { 1, 0 }, { -1, 0 } };
-        List<Tile> res = new List<Tile>();
+        List<Tile> neighbours = new List<Tile>();
 
         for (int i = 0; i < 4; i++)
         {
@@ -51,9 +51,9 @@ class PathFinder
 
             if (neighbour != null && (neighbour.Type == TileType.Path || neighbour.Type == TileType.Base))
             {
-                res.Add(neighbour);
+                neighbours.Add(neighbour);
             }
         }
-        return res;
+        return neighbours;
     }
 }
