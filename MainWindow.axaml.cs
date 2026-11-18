@@ -55,6 +55,8 @@ public partial class MainWindow : Window
         BuyBasicButton.Click += OnBuyBasic;
         BuyArrowButton.Click += OnBuyArrow;
         BuySlowButton.Click += OnBuySlow;
+        UpgradeButton.Click += OnUpgrade;
+        SellButton.Click += OnSell;
 
         // Boucle de jeu
         timer = new DispatcherTimer();
@@ -138,20 +140,45 @@ public partial class MainWindow : Window
 
     private void UpdateSelectionText()
     {
+        Tower? selected = null;
+        if (selectedX >= 0)
+        {
+            selected = game.GetTowerAt(selectedX, selectedY);
+        }
+
         if (selectedX < 0)
         {
             SelectionText.Text = "Aucune case sélectionnée";
-            return;
         }
-
-        Tower? selected = game.GetTowerAt(selectedX, selectedY);
-        if (selected == null)
+        else if (selected == null)
         {
             SelectionText.Text = "Case libre";
         }
         else
         {
-            SelectionText.Text = selected.Name + " – niveau " + selected.Level;
+            SelectionText.Text = selected.Name + " – niveau " + selected.Level + " / " + Tower.MaxLevel;
+        }
+
+        // Les boutons ne sont actifs que si une tour est sélectionnée
+        UpgradeButton.IsEnabled = selected != null && selected.CanUpgrade();
+        SellButton.IsEnabled = selected != null;
+
+        if (selected != null && selected.CanUpgrade())
+        {
+            UpgradeButton.Content = "Améliorer (" + selected.UpgradeCost + ")";
+        }
+        else
+        {
+            UpgradeButton.Content = "Améliorer";
+        }
+
+        if (selected != null)
+        {
+            SellButton.Content = "Vendre (+" + selected.SellValue + ")";
+        }
+        else
+        {
+            SellButton.Content = "Vendre";
         }
     }
 
@@ -191,5 +218,39 @@ public partial class MainWindow : Window
         {
             MessageText.Text = "Impossible : case occupée ou pas assez d'or.";
         }
+    }
+
+    // ----- Amélioration et vente -----
+
+    private void OnUpgrade(object? sender, RoutedEventArgs e)
+    {
+        Tower? tower = game.GetTowerAt(selectedX, selectedY);
+        if (tower == null)
+        {
+            MessageText.Text = "Sélectionne d'abord une tour.";
+            return;
+        }
+
+        if (game.UpgradeTower(tower))
+        {
+            MessageText.Text = "";
+        }
+        else
+        {
+            MessageText.Text = "Impossible : niveau maximum ou pas assez d'or.";
+        }
+    }
+
+    private void OnSell(object? sender, RoutedEventArgs e)
+    {
+        Tower? tower = game.GetTowerAt(selectedX, selectedY);
+        if (tower == null)
+        {
+            MessageText.Text = "Sélectionne d'abord une tour.";
+            return;
+        }
+
+        game.SellTower(tower);
+        MessageText.Text = "";
     }
 }

@@ -178,4 +178,26 @@ class Game
         towers.Add(tower);
         return true;
     }
+
+    public bool UpgradeTower(Tower tower)
+    {
+        if (!tower.CanUpgrade())
+        {
+            return false;
+        }
+        if (gold < tower.UpgradeCost)
+        {
+            return false;
+        }
+
+        gold -= tower.UpgradeCost;
+        tower.Upgrade();
+        return true;
+    }
+
+    public void SellTower(Tower tower)
+    {
+        gold += tower.SellValue;
+        towers.Remove(tower);
+    }
 }

@@ -22,4 +22,9 @@ class ArrowTower : Tower
             inRange.Remove(target);
         }
     }
+
+    protected override void ApplyUpgrade()
+    {
+        shots_per_fire += 1;
+    }
 }

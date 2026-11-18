@@ -19,4 +19,9 @@ class SlowTower : Tower
         target.TakeDamage(Damage);
         target.ApplySlow(slow_factor);
     }
+
+    protected override void ApplyUpgrade()
+    {
+        IncreaseDamage(2);
+    }
 }
