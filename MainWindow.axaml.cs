@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         WaveManager waveManager = new WaveManager(waves, factory, 100);
 
         // Base et jeu
-        Base playerBase = new Base(1, "Château", 50);
+        Base playerBase = new Base(50);
         game = new Game(map, path, playerBase, waveManager);
 
         // Taille de la zone de jeu et barre de vie
