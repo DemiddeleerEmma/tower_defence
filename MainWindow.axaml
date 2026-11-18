@@ -35,6 +35,9 @@
             <Button x:Name="BuyArrowButton" Content="Archers (50)" HorizontalAlignment="Stretch" />
             <Button x:Name="BuySlowButton" Content="Givre (60)" HorizontalAlignment="Stretch" />
             <TextBlock x:Name="MessageText" Text="" Foreground="OrangeRed" TextWrapping="Wrap" />
+            <Button x:Name="BackButton" Content="Retour à l'accueil"
+                    HorizontalAlignment="Stretch" Margin="0,20,0,0"
+                    IsVisible="False" />
             <Button x:Name="UpgradeButton" Content="Améliorer" HorizontalAlignment="Stretch" />
             <Button x:Name="SellButton" Content="Vendre" HorizontalAlignment="Stretch" />
             <TextBlock x:Name="GoldText" Text="Argent : 0" FontSize="18" Margin="0,30,0,0" />

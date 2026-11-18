@@ -70,6 +70,7 @@ public partial class MainWindow : Window
         WeakestButton.Click += OnWeakest;
         ClosestToTowerButton.Click += OnClosestToTower;
         ClosestToBaseButton.Click += OnClosestToBase;
+        BackButton.Click += OnBack;
 
         // Boucle de jeu
         timer = new DispatcherTimer();
@@ -98,18 +99,14 @@ public partial class MainWindow : Window
         BaseHealthBar.Value = game.PlayerBase.HitPoint;
         UpdateSelectionText();
 
-        // Fin de partie
+
         if (game.IsLost())
         {
-            timer.Stop();
-            SaveScore();
-            WaveText.Text = "Défaite !";
+            EndGame("Défaite !");
         }
         else if (game.IsWon())
         {
-            timer.Stop();
-            SaveScore();
-            WaveText.Text = "Victoire !";
+            EndGame("Victoire !");
         }
     }
 
@@ -302,13 +299,38 @@ public partial class MainWindow : Window
         MessageText.Text = "";
     }
 
-    private void SaveScore()
-    {
-        int score = scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
-        string date = DateTime.Now.ToString("yyyy-MM-dd");
-        scoreRepository.Save(new HighScore(score, "Facile", game.Map.Name, date));
+    // ----- Fin de partie -----
 
-        List<HighScore> top = scoreRepository.GetTop(5);
-        MessageText.Text = "Score : " + score + "\nMeilleur score : " + top[0].Score;
+    private void EndGame(string result)
+    {
+        timer.Stop();
+
+        int score = scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
+
+        // Record battu ? On regarde AVANT d'enregistrer le nouveau score
+        List<HighScore> best = scoreRepository.GetTop(1);
+        bool isRecord = best.Count == 0 || score > best[0].Score;
+
+        string date = DateTime.Now.ToString("yyyy-MM-dd");
+        scoreRepository.Save(new HighScore(score, difficulty.Name, game.Map.Name, date));
+
+        WaveText.Text = result + "  –  " + score + " pts";
+        if (isRecord)
+        {
+            MessageText.Text = "Nouveau record !";
+        }
+        else
+        {
+            MessageText.Text = "Record à battre : " + best[0].Score + " pts";
+        }
+
+        BackButton.IsVisible = true;
+    }
+
+    private void OnBack(object? sender, RoutedEventArgs e)
+    {
+        StartWindow start = new StartWindow();
+        start.Show();
+        Close();
     }
 }
