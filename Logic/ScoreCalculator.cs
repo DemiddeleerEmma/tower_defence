@@ -8,8 +8,8 @@ class ScoreCalculator
     public int Compute(Game game, int difficultyMultiplier)
     {
         int killPoints = game.KillPoints;
-        int wavePoints = game.WaveManager.CurrentWave;
-        int basePoints = game.PlayerBase.HitPoint;
+        int wavePoints = game.WaveManager.CurrentWave * PointsPerWave;
+        int basePoints = game.PlayerBase.HitPoint * PointsPerHitPoint;
 
         return (killPoints + wavePoints + basePoints) * difficultyMultiplier;
     }
