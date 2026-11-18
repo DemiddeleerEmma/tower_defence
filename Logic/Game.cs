@@ -2,7 +2,7 @@ namespace tower_defence;
 
 class Game
 {
-    public const int StartingGold = 100;
+    public const int StartingGold = 150;
 
     private Map map;
     private List<Tile> path;

@@ -23,7 +23,7 @@ class GameFactory
         EnemyFactory enemyFactory = new EnemyFactory(enemyLoader.Load("data/enemies.txt"));
 
         IWaveLoader waveLoader = new TextWaveLoader();
-        WaveManager waveManager = new WaveManager(waveLoader.Load(difficulty.WaveFile), enemyFactory, PreparationTicks);
+        WaveManager waveManager = new WaveManager(waveLoader.Load(difficulty.WaveFile), enemyFactory, PreparationTicks, difficulty.HealthGrowth);
 
         return new Game(map, path, new Base(BaseHitPoints), waveManager);
     }

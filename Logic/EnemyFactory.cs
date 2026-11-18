@@ -9,13 +9,13 @@ class EnemyFactory
         this.types = new List<EnemyType>(types);
     }
 
-    public Enemy Create(string name)
+    public Enemy Create(string name, double healthMultiplier)
     {
         foreach (EnemyType type in types)
         {
             if (type.Name == name)
             {
-                return new Enemy(type);
+                return new Enemy(type, healthMultiplier);
             }
         }
         throw new ArgumentException("Type d'ennemi inconnu : " + name);

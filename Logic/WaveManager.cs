@@ -5,15 +5,17 @@ class WaveManager
     private List<Wave> waves;
     private EnemyFactory factory;
     private int current_wave, spawned_count, ticks_since_spawn, preparation_time, preparation_ticks;
+    private double health_growth;
 
     public int CurrentWave { get { return current_wave; } }
     public int TotalWaves { get { return waves.Count; } }
 
-    public WaveManager(List<Wave> waves, EnemyFactory factory, int preparation_time)
+    public WaveManager(List<Wave> waves, EnemyFactory factory, int preparation_time, double health_growth)
     {
         this.waves = new List<Wave>(waves);
         this.factory = factory;
         this.preparation_time = preparation_time;
+        this.health_growth = health_growth;
         this.current_wave = 0;
         this.spawned_count = 0;
         this.ticks_since_spawn = 0;
@@ -57,7 +59,7 @@ class WaveManager
             ticks_since_spawn = 0;
             string name = wave.GetEnemyName(spawned_count);
             spawned_count++;
-            return factory.Create(name);
+            return factory.Create(name, 1 + health_growth * current_wave);
         }
         return null;
     }

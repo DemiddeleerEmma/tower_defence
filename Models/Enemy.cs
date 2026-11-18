@@ -15,13 +15,13 @@ class Enemy
     public double Speed { get { return speed; } }
     public double Progress { get { return progress; } }
 
-    public Enemy(EnemyType type)
+    public Enemy(EnemyType type, double healthMultiplier)
     {
         this.name = type.Name;
         this.color = type.Color;
         this.speed = type.Speed;
         this.strength = type.Strength;
-        this.defense = type.Defense;
+        this.defense = (int)Math.Round(type.Defense * healthMultiplier);
         this.drop_value = type.DropValue;
         this.progress = 0;
         this.is_slowed = false;
