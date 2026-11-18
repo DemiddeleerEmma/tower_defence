@@ -97,14 +97,27 @@ public partial class MainWindow : Window
     private void OnCanvasClicked(object? sender, PointerPressedEventArgs e)
     {
         Point position = e.GetPosition(GameCanvas);
-        selectedX = (int)(position.X / RenderSettings.TileSize);
-        selectedY = (int)(position.Y / RenderSettings.TileSize);
+        int x = (int)(position.X / RenderSettings.TileSize);
+        int y = (int)(position.Y / RenderSettings.TileSize);
+
+        Tile? tile = game.Map.GetTile(x, y);
+
+        if (tile != null && tile.Type == TileType.Buildable)
+        {
+            selectedX = x;
+            selectedY = y;
+        }
+        else
+        {
+            selectedX = -1;
+            selectedY = -1;
+        }
     }
     private void DrawSelection()
     {
         if (selectedX < 0)
         {
-            return;   // rien de sélectionné
+            return;
         }
 
         int tileSize = RenderSettings.TileSize;
