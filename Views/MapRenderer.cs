@@ -27,12 +27,11 @@ class MapRenderer
     {
         switch (type)
         {
-            case TileType.Grass: return Brushes.Green;
             case TileType.Path: return Brushes.SandyBrown;
             case TileType.Buildable: return Brushes.Gray;
             case TileType.Spawn: return Brushes.Purple;
             case TileType.Base: return Brushes.Orange;
-            default: return Brushes.DarkGreen;
+            default: return Brushes.Green;
         }
     }
 }

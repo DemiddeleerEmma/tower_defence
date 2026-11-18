@@ -16,7 +16,6 @@ class TowerRenderer
             double left = tower.X * tileSize + tileSize / 2 - size / 2;
             double top = tower.Y * tileSize + tileSize / 2 - size / 2;
 
-            // Le carré, avec la couleur du type de tour
             Rectangle rect = new Rectangle();
             rect.Width = size;
             rect.Height = size;
@@ -25,7 +24,6 @@ class TowerRenderer
             Canvas.SetTop(rect, top);
             canvas.Children.Add(rect);
 
-            // La lettre et le niveau, centrés dans le carré
             TextBlock label = new TextBlock();
             label.Text = tower.Symbol + tower.Level;
             label.Foreground = Brushes.White;
@@ -34,7 +32,7 @@ class TowerRenderer
             label.Width = size;
             label.TextAlignment = TextAlignment.Center;
             Canvas.SetLeft(label, left);
-            Canvas.SetTop(label, top + size / 2 - 8);
+            Canvas.SetTop(label, top + size / 2 - 8);   // centrage vertical du texte
             canvas.Children.Add(label);
         }
     }
