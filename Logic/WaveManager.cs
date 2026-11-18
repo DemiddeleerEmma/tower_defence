@@ -38,8 +38,9 @@ class WaveManager
         {
             if (enemiesAlive == 0)
             {
+                bool isLastWave = current_wave == waves.Count - 1;
                 preparation_ticks++;
-                if (preparation_ticks >= preparation_time)
+                if (isLastWave || preparation_ticks >= preparation_time)
                 {
                     current_wave++;
                     spawned_count = 0;

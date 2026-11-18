@@ -3,7 +3,7 @@ namespace tower_defence;
 class GameFactory
 {
     private const int BaseHitPoints = 50;
-    private const int PreparationTicks = 100;
+    private const int PreparationTicks = 200;
 
     public Game Create(Difficulty difficulty)
     {
