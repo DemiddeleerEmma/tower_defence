@@ -6,11 +6,10 @@ namespace tower_defence;
 
 class EnemyRenderer
 {
-    private const int TileSize = 40;
-
     public void Draw(Game game, Canvas canvas)
     {
-        double size = TileSize / 10.0;
+        int tileSize = RenderSettings.TileSize;
+        double size = tileSize / 10.0;
 
         foreach (Enemy enemy in game.Enemies)
         {
@@ -19,11 +18,11 @@ class EnemyRenderer
             circle.Height = size;
             circle.Fill = Brushes.Red;
 
-            double x = game.GetEnemyX(enemy) * TileSize;
-            double y = game.GetEnemyY(enemy) * TileSize;
+            double x = game.GetEnemyX(enemy) * tileSize;
+            double y = game.GetEnemyY(enemy) * tileSize;
 
-            Canvas.SetLeft(circle, x + TileSize / 2 - size / 2);
-            Canvas.SetTop(circle, y + TileSize / 2 - size / 2);
+            Canvas.SetLeft(circle, x + tileSize / 2 - size / 2);
+            Canvas.SetTop(circle, y + tileSize / 2 - size / 2);
             canvas.Children.Add(circle);
         }
     }

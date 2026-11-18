@@ -26,7 +26,7 @@ abstract class Tower
     public abstract string Color { get; }
     public abstract string Symbol { get; }
 
-    protected Tower(string name, int x, int y, double range, int damage, int cooldown, int cost, int level)
+    protected Tower(string name, int x, int y, double range, int damage, int cooldown, int cost)
     {
         this.name = name;
         this.x = x;

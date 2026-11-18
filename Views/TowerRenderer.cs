@@ -6,17 +6,17 @@ namespace tower_defence;
 
 class TowerRenderer
 {
-    private const int TileSize = 40;
-
     public void Draw(Game game, Canvas canvas)
     {
-        double size = TileSize * 0.7;
+        int tileSize = RenderSettings.TileSize;
+        double size = tileSize * 0.7;
 
         foreach (Tower tower in game.Towers)
         {
-            double left = tower.X * TileSize + TileSize / 2 - size / 2;
-            double top = tower.Y * TileSize + TileSize / 2 - size / 2;
+            double left = tower.X * tileSize + tileSize / 2 - size / 2;
+            double top = tower.Y * tileSize + tileSize / 2 - size / 2;
 
+            // Le carré, avec la couleur du type de tour
             Rectangle rect = new Rectangle();
             rect.Width = size;
             rect.Height = size;
@@ -25,15 +25,16 @@ class TowerRenderer
             Canvas.SetTop(rect, top);
             canvas.Children.Add(rect);
 
+            // La lettre et le niveau, centrés dans le carré
             TextBlock label = new TextBlock();
-            label.Text = tower.Symbol;
+            label.Text = tower.Symbol + tower.Level;
             label.Foreground = Brushes.White;
             label.FontWeight = FontWeight.Bold;
-            label.FontSize = 16;
+            label.FontSize = 11;
             label.Width = size;
             label.TextAlignment = TextAlignment.Center;
             Canvas.SetLeft(label, left);
-            Canvas.SetTop(label, top + size / 2 - 11);
+            Canvas.SetTop(label, top + size / 2 - 8);
             canvas.Children.Add(label);
         }
     }

@@ -12,7 +12,7 @@ class WaveManager
 
     public int CurrentWave { get { return current_wave; } }
     public int PreparationTicksLeft { get { return preparation_time - preparation_ticks; } }
-
+    public int TotalWaves { get { return waves.Count; } }
     public WaveManager(List<Wave> waves, EnemyFactory factory, int preparation_time)
     {
         this.waves = waves;

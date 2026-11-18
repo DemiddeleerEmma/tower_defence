@@ -6,19 +6,19 @@ namespace tower_defence;
 
 class MapRenderer
 {
-    private const int TileSize = 40;
-
     public void Draw(Map map, Canvas canvas)
     {
+        int tileSize = RenderSettings.TileSize;
+
         foreach (Tile tile in map.Tiles)
         {
             Rectangle rect = new Rectangle();
-            rect.Width = TileSize;
-            rect.Height = TileSize;
+            rect.Width = tileSize;
+            rect.Height = tileSize;
             rect.Fill = GetColor(tile.Type);
 
-            Canvas.SetLeft(rect, tile.X * TileSize);
-            Canvas.SetTop(rect, tile.Y * TileSize);
+            Canvas.SetLeft(rect, tile.X * tileSize);
+            Canvas.SetTop(rect, tile.Y * tileSize);
             canvas.Children.Add(rect);
         }
     }

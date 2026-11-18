@@ -17,7 +17,7 @@ public partial class MainWindow : Window
 
         // Carte et chemin
         IMapLoader loader = new TextMapLoader();
-        Map map = loader.Load(1, "Carte 1", "maps/map1.txt");
+        Map map = loader.Load(1, "Spirale", "maps/map2.txt");
 
         Tile spawn = map.FindTileOfType(TileType.Spawn)!;
         Tile baseTile = map.FindTileOfType(TileType.Base)!;
@@ -30,22 +30,24 @@ public partial class MainWindow : Window
         // Vagues
         IWaveLoader waveLoader = new TextWaveLoader();
         List<Wave> waves = waveLoader.Load("data/waves_easy.txt");
-        WaveManager waveManager = new WaveManager(waves, factory, 100);   // 100 ticks = 5 s de préparation
+        WaveManager waveManager = new WaveManager(waves, factory, 100);
 
         // Base et jeu
-        Base playerBase = new Base(1, "Château", 1000);                    // 1000 PV pour tester la victoire
+        Base playerBase = new Base(1, "Château", 50);
         game = new Game(map, path, playerBase, waveManager);
-        Tower tower = new SlowTower(5, 1);
-        tower.Targeting = new WeakestTargeting();
-        game.AddTower(tower);
-        tower.Targeting = new WeakestTargeting();
-        game.AddTower(new BasicTower(5, 1));
-        tower.Targeting = new WeakestTargeting();
 
-        game.AddTower(new ArrowTower(3, 2));
-        tower.Targeting = new WeakestTargeting();
+        // Tours de test, sur des cases constructibles de map2
+        game.AddTower(new BasicTower(7, 2));
+        Tower archers = new ArrowTower(6, 4);
+        archers.Upgrade();
+        game.AddTower(archers);
+        game.AddTower(new SlowTower(12, 5));
 
-        game.AddTower(new SlowTower(5, 4));
+        // Taille de la zone de jeu et barre de vie
+        GameCanvas.Width = map.XSize * RenderSettings.TileSize;
+        GameCanvas.Height = map.YSize * RenderSettings.TileSize;
+        BaseHealthBar.Maximum = playerBase.MaxHitPoint;
+
         // Boucle de jeu
         timer = new DispatcherTimer();
         timer.Interval = TimeSpan.FromMilliseconds(50);
@@ -57,22 +59,28 @@ public partial class MainWindow : Window
     {
         game.Update();
 
+        // Dessin
         GameCanvas.Children.Clear();
         mapRenderer.Draw(game.Map, GameCanvas);
         enemyRenderer.Draw(game, GameCanvas);
         towerRenderer.Draw(game, GameCanvas);
-        Title = "Vague " + (game.WaveManager.CurrentWave + 1) + " | Base : " + game.PlayerBase.HitPoint + " PV | Or : " + game.Gold;
 
+        // Panneaux d'information
+        int wave = Math.Min(game.WaveManager.CurrentWave + 1, game.WaveManager.TotalWaves);
+        WaveText.Text = "Vague " + wave + " / " + game.WaveManager.TotalWaves;
+        GoldText.Text = "Argent : " + game.Gold;
+        BaseHealthBar.Value = game.PlayerBase.HitPoint;
+
+        // Fin de partie
         if (game.IsLost())
         {
             timer.Stop();
-            Title = "Défaite ! La base est détruite.";
+            WaveText.Text = "Défaite !";
         }
         else if (game.IsWon())
         {
             timer.Stop();
-            Title = "Victoire ! Toutes les vagues ont été repoussées.";
+            WaveText.Text = "Victoire !";
         }
-
     }
 }
