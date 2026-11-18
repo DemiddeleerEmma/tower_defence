@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
     private TowerRenderer towerRenderer = new TowerRenderer();
     private ScoreCalculator scoreCalculator = new ScoreCalculator();
+    private IScoreRepository scoreRepository = new TextScoreRepository();
 
     // Case sélectionnée par le joueur (-1 = aucune)
     private int selectedX = -1;
@@ -94,11 +95,13 @@ public partial class MainWindow : Window
         if (game.IsLost())
         {
             timer.Stop();
+            SaveScore();
             WaveText.Text = "Défaite !";
         }
         else if (game.IsWon())
         {
             timer.Stop();
+            SaveScore();
             WaveText.Text = "Victoire !";
         }
     }
@@ -290,5 +293,15 @@ public partial class MainWindow : Window
 
         tower.Targeting = strategy;
         MessageText.Text = "";
+    }
+
+    private void SaveScore()
+    {
+        int score = scoreCalculator.Compute(game, 1);
+        string date = DateTime.Now.ToString("yyyy-MM-dd");
+        scoreRepository.Save(new HighScore(score, "Facile", game.Map.Name, date));
+
+        List<HighScore> top = scoreRepository.GetTop(5);
+        MessageText.Text = "Score : " + score + "\nMeilleur score : " + top[0].Score;
     }
 }
