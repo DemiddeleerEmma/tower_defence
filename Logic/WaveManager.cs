@@ -38,7 +38,7 @@ class WaveManager
 
         Wave wave = waves[current_wave];
 
-        if (spawned_count >= wave.EnemyNames.Count)
+        if (spawned_count >= wave.EnemyCount)
         {
             if (enemiesAlive == 0)
             {
@@ -58,7 +58,7 @@ class WaveManager
         if (ticks_since_spawn >= wave.SpawnDelay)
         {
             ticks_since_spawn = 0;
-            string name = wave.EnemyNames[spawned_count];
+            string name = wave.GetEnemyName(spawned_count);
             spawned_count++;
             return factory.Create(name);
         }
