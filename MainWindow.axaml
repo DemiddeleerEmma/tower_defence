@@ -9,12 +9,10 @@
 
     <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="220,*,220" Margin="20">
 
-        <!-- En haut au centre : la vague -->
         <TextBlock x:Name="WaveText" Grid.Row="0" Grid.Column="1"
                    Text="Vague 1 / 1" FontSize="28" FontWeight="Bold"
                    HorizontalAlignment="Center" Margin="0,0,0,20" />
 
-        <!-- À gauche : les stratégies -->
         <StackPanel Grid.Row="1" Grid.Column="0" Spacing="10">
             <TextBlock Text="Stratégie" FontSize="22" FontWeight="Bold" />
             <Button x:Name="WeakestButton" Content="Les plus faibles d'abord" HorizontalAlignment="Stretch" />
@@ -22,28 +20,25 @@
             <Button x:Name="ClosestToBaseButton" Content="Les plus proches de la base" HorizontalAlignment="Stretch" />
         </StackPanel>
 
-        <!-- Au centre : la carte -->
         <Canvas x:Name="GameCanvas" Grid.Row="1" Grid.Column="1"
                 HorizontalAlignment="Center" VerticalAlignment="Center"
                 Background="Transparent" />
 
-        <!-- À droite : les actions sur les tours et l'argent -->
         <StackPanel Grid.Row="1" Grid.Column="2" Spacing="10">
             <TextBlock Text="Tour" FontSize="22" FontWeight="Bold" />
             <TextBlock x:Name="SelectionText" Text="Aucune case sélectionnée" TextWrapping="Wrap" />
             <Button x:Name="BuyBasicButton" Content="Normale (30)" HorizontalAlignment="Stretch" />
             <Button x:Name="BuyArrowButton" Content="Archers (50)" HorizontalAlignment="Stretch" />
             <Button x:Name="BuySlowButton" Content="Givre (60)" HorizontalAlignment="Stretch" />
+            <Button x:Name="UpgradeButton" Content="Améliorer" HorizontalAlignment="Stretch" />
+            <Button x:Name="SellButton" Content="Vendre" HorizontalAlignment="Stretch" />
             <TextBlock x:Name="MessageText" Text="" Foreground="OrangeRed" TextWrapping="Wrap" />
+            <TextBlock x:Name="GoldText" Text="Argent : 0" FontSize="18" Margin="0,20,0,0" />
             <Button x:Name="BackButton" Content="Retour à l'accueil"
                     HorizontalAlignment="Stretch" Margin="0,20,0,0"
                     IsVisible="False" />
-            <Button x:Name="UpgradeButton" Content="Améliorer" HorizontalAlignment="Stretch" />
-            <Button x:Name="SellButton" Content="Vendre" HorizontalAlignment="Stretch" />
-            <TextBlock x:Name="GoldText" Text="Argent : 0" FontSize="18" Margin="0,30,0,0" />
         </StackPanel>
 
-        <!-- En bas au centre : la vie de la base -->
         <ProgressBar x:Name="BaseHealthBar" Grid.Row="2" Grid.Column="1"
                      Height="25" Margin="0,20,0,0"
                      Minimum="0" Maximum="100" Value="100"
