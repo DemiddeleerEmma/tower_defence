@@ -57,6 +57,9 @@ public partial class MainWindow : Window
         BuySlowButton.Click += OnBuySlow;
         UpgradeButton.Click += OnUpgrade;
         SellButton.Click += OnSell;
+        WeakestButton.Click += OnWeakest;
+        ClosestToTowerButton.Click += OnClosestToTower;
+        ClosestToBaseButton.Click += OnClosestToBase;
 
         // Boucle de jeu
         timer = new DispatcherTimer();
@@ -156,11 +159,15 @@ public partial class MainWindow : Window
         }
         else
         {
-            SelectionText.Text = selected.Name + " – niveau " + selected.Level + " / " + Tower.MaxLevel;
+            SelectionText.Text = selected.Name + " – niveau " + selected.Level + " / " + Tower.MaxLevel
+                               + "\nStratégie : " + selected.Targeting.Name;
         }
 
         // Les boutons ne sont actifs que si une tour est sélectionnée
         UpgradeButton.IsEnabled = selected != null && selected.CanUpgrade();
+        WeakestButton.IsEnabled = selected != null;
+        ClosestToTowerButton.IsEnabled = selected != null;
+        ClosestToBaseButton.IsEnabled = selected != null;
         SellButton.IsEnabled = selected != null;
 
         if (selected != null && selected.CanUpgrade())
@@ -251,6 +258,35 @@ public partial class MainWindow : Window
         }
 
         game.SellTower(tower);
+        MessageText.Text = "";
+    }
+    // ----- Stratégies de ciblage -----
+
+    private void OnWeakest(object? sender, RoutedEventArgs e)
+    {
+        SetStrategy(new WeakestTargeting());
+    }
+
+    private void OnClosestToTower(object? sender, RoutedEventArgs e)
+    {
+        SetStrategy(new ClosestToTowerTargeting());
+    }
+
+    private void OnClosestToBase(object? sender, RoutedEventArgs e)
+    {
+        SetStrategy(new ClosestToBaseTargeting());
+    }
+
+    private void SetStrategy(ITargetingStrategy strategy)
+    {
+        Tower? tower = game.GetTowerAt(selectedX, selectedY);
+        if (tower == null)
+        {
+            MessageText.Text = "Sélectionne d'abord une tour.";
+            return;
+        }
+
+        tower.Targeting = strategy;
         MessageText.Text = "";
     }
 }
