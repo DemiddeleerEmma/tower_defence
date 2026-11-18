@@ -24,11 +24,13 @@
 
         <!-- Au centre : la carte -->
         <Canvas x:Name="GameCanvas" Grid.Row="1" Grid.Column="1"
-                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="Transparent" />
 
         <!-- À droite : les actions sur les tours et l'argent -->
         <StackPanel Grid.Row="1" Grid.Column="2" Spacing="10">
             <TextBlock Text="Tour" FontSize="22" FontWeight="Bold" />
+            <TextBlock x:Name="SelectionText" Text="Aucune case sélectionnée" TextWrapping="Wrap" />
             <Button x:Name="BuyButton" Content="Acheter" HorizontalAlignment="Stretch" />
             <Button x:Name="UpgradeButton" Content="Améliorer" HorizontalAlignment="Stretch" />
             <Button x:Name="SellButton" Content="Vendre" HorizontalAlignment="Stretch" />

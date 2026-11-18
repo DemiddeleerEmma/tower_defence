@@ -1,5 +1,9 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Media;
 
 namespace tower_defence;
 
@@ -10,6 +14,8 @@ public partial class MainWindow : Window
     private MapRenderer mapRenderer = new MapRenderer();
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
     private TowerRenderer towerRenderer = new TowerRenderer();
+    private int selectedX = -1;
+    private int selectedY = -1;
 
     public MainWindow()
     {
@@ -48,6 +54,10 @@ public partial class MainWindow : Window
         GameCanvas.Height = map.YSize * RenderSettings.TileSize;
         BaseHealthBar.Maximum = playerBase.MaxHitPoint;
 
+        GameCanvas.PointerPressed += OnCanvasClicked;
+
+
+
         // Boucle de jeu
         timer = new DispatcherTimer();
         timer.Interval = TimeSpan.FromMilliseconds(50);
@@ -64,6 +74,7 @@ public partial class MainWindow : Window
         mapRenderer.Draw(game.Map, GameCanvas);
         enemyRenderer.Draw(game, GameCanvas);
         towerRenderer.Draw(game, GameCanvas);
+        DrawSelection();
 
         // Panneaux d'information
         int wave = Math.Min(game.WaveManager.CurrentWave + 1, game.WaveManager.TotalWaves);
@@ -82,5 +93,28 @@ public partial class MainWindow : Window
             timer.Stop();
             WaveText.Text = "Victoire !";
         }
+    }
+    private void OnCanvasClicked(object? sender, PointerPressedEventArgs e)
+    {
+        Point position = e.GetPosition(GameCanvas);
+        selectedX = (int)(position.X / RenderSettings.TileSize);
+        selectedY = (int)(position.Y / RenderSettings.TileSize);
+    }
+    private void DrawSelection()
+    {
+        if (selectedX < 0)
+        {
+            return;   // rien de sélectionné
+        }
+
+        int tileSize = RenderSettings.TileSize;
+        Rectangle frame = new Rectangle();
+        frame.Width = tileSize;
+        frame.Height = tileSize;
+        frame.Stroke = Brushes.Yellow;
+        frame.StrokeThickness = 3;
+        Canvas.SetLeft(frame, selectedX * tileSize);
+        Canvas.SetTop(frame, selectedY * tileSize);
+        GameCanvas.Children.Add(frame);
     }
 }
