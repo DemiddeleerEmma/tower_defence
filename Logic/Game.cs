@@ -1,52 +1,57 @@
-using tower_defence;
-
 namespace tower_defence;
 
 class Game
 {
+    public const int StartingGold = 100;
+
     private Map map;
     private List<Tile> path;
     private List<Enemy> enemies;
+    private List<Tower> towers;
     private Base playerBase;
     private WaveManager waveManager;
-    private int gold;
-    private List<Tower> towers;
-    private int kill_points;
+    private int gold, kill_points;
 
     public Map Map { get { return map; } }
-    public List<Enemy> Enemies { get { return enemies; } }
+    // copies : les listes internes ne peuvent pas être modifiées de l'extérieur
+    public List<Enemy> Enemies { get { return new List<Enemy>(enemies); } }
+    public List<Tower> Towers { get { return new List<Tower>(towers); } }
     public Base PlayerBase { get { return playerBase; } }
     public WaveManager WaveManager { get { return waveManager; } }
     public int Gold { get { return gold; } }
-    public List<Tower> Towers { get { return towers; } }
     public int KillPoints { get { return kill_points; } }
 
     public Game(Map map, List<Tile> path, Base playerBase, WaveManager waveManager)
     {
         this.map = map;
-        this.path = path;
+        this.path = new List<Tile>(path);
         this.enemies = new List<Enemy>();
+        this.towers = new List<Tower>();
         this.playerBase = playerBase;
         this.waveManager = waveManager;
-        this.gold = 100;
-        this.towers = new List<Tower>();
+        this.gold = StartingGold;
         this.kill_points = 0;
-
-    }
-
-    public void AddEnemy(Enemy enemy)
-    {
-        enemies.Add(enemy);
     }
 
     public void Update()
+    {
+        SpawnEnemy();
+        MoveEnemies();
+        TowersAttack();
+        RemoveDeadEnemies();
+    }
+
+    private void SpawnEnemy()
     {
         Enemy? newEnemy = waveManager.Update(enemies.Count);
         if (newEnemy != null)
         {
             enemies.Add(newEnemy);
         }
+    }
 
+    private void MoveEnemies()
+    {
         List<Enemy> arrived = new List<Enemy>();
         foreach (Enemy enemy in enemies)
         {
@@ -57,11 +62,15 @@ class Game
                 arrived.Add(enemy);
             }
         }
+        // retrait après le parcours : impossible pendant un foreach
         foreach (Enemy enemy in arrived)
         {
             enemies.Remove(enemy);
         }
+    }
 
+    private void TowersAttack()
+    {
         foreach (Tower tower in towers)
         {
             tower.Reload();
@@ -78,13 +87,17 @@ class Game
                     inRange.Add(enemy);
                 }
             }
+
             if (inRange.Count > 0)
             {
                 tower.Attack(inRange, this);
-                tower.ResetCooldown();
+                tower.ResetCooldown();   // ne recharge que si la tour a tiré
             }
         }
+    }
 
+    private void RemoveDeadEnemies()
+    {
         List<Enemy> dead = new List<Enemy>();
         foreach (Enemy enemy in enemies)
         {
@@ -106,21 +119,24 @@ class Game
         int index = (int)enemy.Progress;
         if (index >= path.Count - 1)
         {
-            return path[path.Count - 1].X;
+            return path[path.Count - 1].X;   // arrivé sur la base
         }
+        // position entre la case actuelle et la suivante
         double fraction = enemy.Progress - index;
         Tile current = path[index];
         Tile next = path[index + 1];
 
         return current.X + (next.X - current.X) * fraction;
     }
+
     public double GetEnemyY(Enemy enemy)
     {
         int index = (int)enemy.Progress;
         if (index >= path.Count - 1)
         {
-            return path[path.Count - 1].Y;
+            return path[path.Count - 1].Y;   // arrivé sur la base
         }
+        // position entre la case actuelle et la suivante
         double fraction = enemy.Progress - index;
         Tile current = path[index];
         Tile next = path[index + 1];
@@ -128,25 +144,21 @@ class Game
         return current.Y + (next.Y - current.Y) * fraction;
     }
 
-    public bool IsLost()
-    {
-        return playerBase.IsDestroyed();
-    }
-    public bool IsWon()
-    {
-        return waveManager.IsFinished() && enemies.Count == 0;
-    }
-
-    public void AddTower(Tower tower)
-    {
-        towers.Add(tower);
-    }
-
     public double Distance(Tower tower, Enemy enemy)
     {
         double dx = GetEnemyX(enemy) - tower.X;
         double dy = GetEnemyY(enemy) - tower.Y;
         return Math.Sqrt(dx * dx + dy * dy);
+    }
+
+    public bool IsLost()
+    {
+        return playerBase.IsDestroyed();
+    }
+
+    public bool IsWon()
+    {
+        return waveManager.IsFinished() && enemies.Count == 0;
     }
 
     public Tower? GetTowerAt(int x, int y)
