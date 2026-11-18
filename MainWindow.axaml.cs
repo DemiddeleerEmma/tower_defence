@@ -17,14 +17,21 @@ public partial class MainWindow : Window
     private TowerRenderer towerRenderer = new TowerRenderer();
     private ScoreCalculator scoreCalculator = new ScoreCalculator();
     private IScoreRepository scoreRepository = new TextScoreRepository();
+    private Difficulty difficulty;
 
     // Case sélectionnée par le joueur (-1 = aucune)
     private int selectedX = -1;
     private int selectedY = -1;
 
-    public MainWindow()
+    public MainWindow() : this(new Difficulty("Facile", "data/waves_easy.txt", 1))
+    {
+    }
+
+    public MainWindow(Difficulty difficulty)
     {
         InitializeComponent();
+        this.difficulty = difficulty;
+
 
         // Carte et chemin
         IMapLoader loader = new TextMapLoader();
@@ -41,7 +48,7 @@ public partial class MainWindow : Window
 
         // Vagues
         IWaveLoader waveLoader = new TextWaveLoader();
-        List<Wave> waves = waveLoader.Load("data/waves_easy.txt");
+        List<Wave> waves = waveLoader.Load(difficulty.WaveFile);
         WaveManager waveManager = new WaveManager(waves, factory, 100);
 
         // Base et jeu
@@ -87,7 +94,7 @@ public partial class MainWindow : Window
         // Panneaux d'information
         int wave = Math.Min(game.WaveManager.CurrentWave + 1, game.WaveManager.TotalWaves);
         WaveText.Text = "Vague " + wave + " / " + game.WaveManager.TotalWaves;
-        GoldText.Text = "Argent : " + game.Gold + "\nScore : " + scoreCalculator.Compute(game, 1);
+        GoldText.Text = "Argent : " + game.Gold + "\nScore : " + scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
         BaseHealthBar.Value = game.PlayerBase.HitPoint;
         UpdateSelectionText();
 
@@ -297,7 +304,7 @@ public partial class MainWindow : Window
 
     private void SaveScore()
     {
-        int score = scoreCalculator.Compute(game, 1);
+        int score = scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
         string date = DateTime.Now.ToString("yyyy-MM-dd");
         scoreRepository.Save(new HighScore(score, "Facile", game.Map.Name, date));
 

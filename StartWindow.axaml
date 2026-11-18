@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="tower_defence.StartWindow"
+        Title="Tower Defence"
+        Width="650" Height="620"
+        WindowStartupLocation="CenterScreen">
+
+    <StackPanel Margin="40" Spacing="15" HorizontalAlignment="Center">
+
+        <TextBlock Text="TOWER DEFENCE" FontSize="40" FontWeight="Bold"
+                   HorizontalAlignment="Center" />
+
+        <TextBlock x:Name="JokeText" FontStyle="Italic" FontSize="15"
+                   TextWrapping="Wrap" TextAlignment="Center" MaxWidth="480"
+                   HorizontalAlignment="Center" />
+
+        <TextBlock Text="Meilleurs scores" FontSize="22" FontWeight="Bold"
+                   Margin="0,20,0,0" />
+        <TextBlock x:Name="ScoresText" FontSize="16" />
+
+        <TextBlock Text="Difficulté" FontSize="22" FontWeight="Bold"
+                   Margin="0,20,0,0" />
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+            <Button x:Name="EasyButton" Content="Facile" Width="130" HorizontalContentAlignment="Center" />
+            <Button x:Name="MediumButton" Content="Moyen" Width="130" HorizontalContentAlignment="Center" />
+            <Button x:Name="HardButton" Content="Difficile" Width="130" HorizontalContentAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="DifficultyText" HorizontalAlignment="Center" />
+
+        <Button x:Name="StartButton" Content="LANCER" FontSize="22" FontWeight="Bold"
+                Width="220" HorizontalAlignment="Center" HorizontalContentAlignment="Center"
+                Margin="0,20,0,0" />
+    </StackPanel>
+</Window>
