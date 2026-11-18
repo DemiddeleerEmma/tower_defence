@@ -144,4 +144,38 @@ class Game
         double dy = GetEnemyY(enemy) - tower.Y;
         return Math.Sqrt(dx * dx + dy * dy);
     }
+
+    public Tower? GetTowerAt(int x, int y)
+    {
+        foreach (Tower tower in towers)
+        {
+            if (tower.X == x && tower.Y == y)
+            {
+                return tower;
+            }
+        }
+        return null;
+    }
+
+    public bool BuildTower(Tower tower)
+    {
+        Tile? tile = map.GetTile(tower.X, tower.Y);
+
+        if (tile == null || tile.Type != TileType.Buildable)
+        {
+            return false;
+        }
+        if (GetTowerAt(tower.X, tower.Y) != null)
+        {
+            return false;
+        }
+        if (gold < tower.Cost)
+        {
+            return false;
+        }
+
+        gold -= tower.Cost;
+        towers.Add(tower);
+        return true;
+    }
 }

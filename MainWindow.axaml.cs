@@ -1,9 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Threading;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Threading;
 
 namespace tower_defence;
 
@@ -14,6 +15,8 @@ public partial class MainWindow : Window
     private MapRenderer mapRenderer = new MapRenderer();
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
     private TowerRenderer towerRenderer = new TowerRenderer();
+
+    // Case sélectionnée par le joueur (-1 = aucune)
     private int selectedX = -1;
     private int selectedY = -1;
 
@@ -42,21 +45,16 @@ public partial class MainWindow : Window
         Base playerBase = new Base(1, "Château", 50);
         game = new Game(map, path, playerBase, waveManager);
 
-        // Tours de test, sur des cases constructibles de map2
-        game.AddTower(new BasicTower(7, 2));
-        Tower archers = new ArrowTower(6, 4);
-        archers.Upgrade();
-        game.AddTower(archers);
-        game.AddTower(new SlowTower(12, 5));
-
         // Taille de la zone de jeu et barre de vie
         GameCanvas.Width = map.XSize * RenderSettings.TileSize;
         GameCanvas.Height = map.YSize * RenderSettings.TileSize;
         BaseHealthBar.Maximum = playerBase.MaxHitPoint;
 
+        // Clics du joueur
         GameCanvas.PointerPressed += OnCanvasClicked;
-
-
+        BuyBasicButton.Click += OnBuyBasic;
+        BuyArrowButton.Click += OnBuyArrow;
+        BuySlowButton.Click += OnBuySlow;
 
         // Boucle de jeu
         timer = new DispatcherTimer();
@@ -64,6 +62,8 @@ public partial class MainWindow : Window
         timer.Tick += OnTick;
         timer.Start();
     }
+
+    // ----- Boucle de jeu -----
 
     private void OnTick(object? sender, EventArgs e)
     {
@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         WaveText.Text = "Vague " + wave + " / " + game.WaveManager.TotalWaves;
         GoldText.Text = "Argent : " + game.Gold;
         BaseHealthBar.Value = game.PlayerBase.HitPoint;
+        UpdateSelectionText();
 
         // Fin de partie
         if (game.IsLost())
@@ -94,6 +95,9 @@ public partial class MainWindow : Window
             WaveText.Text = "Victoire !";
         }
     }
+
+    // ----- Sélection d'une case -----
+
     private void OnCanvasClicked(object? sender, PointerPressedEventArgs e)
     {
         Point position = e.GetPosition(GameCanvas);
@@ -113,6 +117,7 @@ public partial class MainWindow : Window
             selectedY = -1;
         }
     }
+
     private void DrawSelection()
     {
         if (selectedX < 0)
@@ -129,5 +134,62 @@ public partial class MainWindow : Window
         Canvas.SetLeft(frame, selectedX * tileSize);
         Canvas.SetTop(frame, selectedY * tileSize);
         GameCanvas.Children.Add(frame);
+    }
+
+    private void UpdateSelectionText()
+    {
+        if (selectedX < 0)
+        {
+            SelectionText.Text = "Aucune case sélectionnée";
+            return;
+        }
+
+        Tower? selected = game.GetTowerAt(selectedX, selectedY);
+        if (selected == null)
+        {
+            SelectionText.Text = "Case libre";
+        }
+        else
+        {
+            SelectionText.Text = selected.Name + " – niveau " + selected.Level;
+        }
+    }
+
+    // ----- Achat de tours -----
+
+    private void OnBuyBasic(object? sender, RoutedEventArgs e)
+    {
+        if (selectedX >= 0)
+        {
+            TryBuild(new BasicTower(selectedX, selectedY));
+        }
+    }
+
+    private void OnBuyArrow(object? sender, RoutedEventArgs e)
+    {
+        if (selectedX >= 0)
+        {
+            TryBuild(new ArrowTower(selectedX, selectedY));
+        }
+    }
+
+    private void OnBuySlow(object? sender, RoutedEventArgs e)
+    {
+        if (selectedX >= 0)
+        {
+            TryBuild(new SlowTower(selectedX, selectedY));
+        }
+    }
+
+    private void TryBuild(Tower tower)
+    {
+        if (game.BuildTower(tower))
+        {
+            MessageText.Text = "";
+        }
+        else
+        {
+            MessageText.Text = "Impossible : case occupée ou pas assez d'or.";
+        }
     }
 }
