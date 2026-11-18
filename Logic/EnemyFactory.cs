@@ -15,9 +15,7 @@ class EnemyFactory
         {
             if (type.Name == name)
             {
-                Enemy enemy = new Enemy(type.Name, type.Name);
-                enemy.characteristics(type.Speed, type.Strength, type.Defense, type.DropValue);
-                return enemy;
+                return new Enemy(type);
             }
         }
         throw new ArgumentException("Type d'ennemi inconnu : " + name);
