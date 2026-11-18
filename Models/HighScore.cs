@@ -24,6 +24,6 @@ class HighScore : IComparable<HighScore>
         {
             return -1;
         }
-        return other.score.CompareTo(this.score);
+        return other.score.CompareTo(this.score); // ordre décroissant
     }
 }

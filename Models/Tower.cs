@@ -5,9 +5,7 @@ abstract class Tower
     private string name;
     private int x, y;
     private double range;
-    private int damage, cooldown, cost, level;
-    private int ticks_since_shot;
-    private int total_spent;
+    private int damage, cooldown, cost, level, ticks_since_shot, total_spent;
     private ITargetingStrategy targeting;
 
     public const int MaxLevel = 5;
@@ -21,7 +19,6 @@ abstract class Tower
     public int Level { get { return level; } }
     public int UpgradeCost { get { return cost / 2 * level; } }
     public int SellValue { get { return total_spent / 2; } }
-
     public ITargetingStrategy Targeting
     {
         get { return targeting; }
@@ -46,8 +43,6 @@ abstract class Tower
         this.targeting = new ClosestToBaseTargeting();
     }
 
-    // ----- Attaque -----
-
     public abstract void Attack(List<Enemy> inRange, Game game);
 
     public void Reload()
@@ -65,8 +60,6 @@ abstract class Tower
         ticks_since_shot = 0;
     }
 
-    // ----- Amélioration (pattern Template Method) -----
-
     public bool CanUpgrade()
     {
         return level < MaxLevel;
@@ -74,15 +67,13 @@ abstract class Tower
 
     public void Upgrade()
     {
-        total_spent += UpgradeCost;   // avant level++, car le prix dépend du niveau actuel
+        total_spent += UpgradeCost;   // avant level++ : le prix dépend du niveau actuel
         level += 1;
         ApplyUpgrade();
     }
 
-    // Chaque type de tour applique son propre effet
     protected abstract void ApplyUpgrade();
 
-    // Outils pour les classes filles
     protected void IncreaseDamage(int amount)
     {
         damage += amount;
