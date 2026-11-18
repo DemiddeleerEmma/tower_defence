@@ -9,14 +9,14 @@ class EnemyRenderer
     public void Draw(Game game, Canvas canvas)
     {
         int tileSize = RenderSettings.TileSize;
-        double size = tileSize / 10.0;
+        double size = tileSize / 6.0;
 
         foreach (Enemy enemy in game.Enemies)
         {
             Ellipse circle = new Ellipse();
             circle.Width = size;
             circle.Height = size;
-            circle.Fill = Brushes.Red;
+            circle.Fill = Brush.Parse(enemy.Color);
 
             double x = game.GetEnemyX(enemy) * tileSize;
             double y = game.GetEnemyY(enemy) * tileSize;

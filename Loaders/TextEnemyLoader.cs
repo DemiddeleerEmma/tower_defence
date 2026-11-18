@@ -24,8 +24,9 @@ class TextEnemyLoader : IEnemyLoader
             int strength = int.Parse(parts[2], CultureInfo.InvariantCulture);
             int defense = int.Parse(parts[3], CultureInfo.InvariantCulture);
             int drop_value = int.Parse(parts[4], CultureInfo.InvariantCulture);
+            string color = parts[5].Trim();
 
-            types.Add(new EnemyType(name, speed, strength, defense, drop_value));
+            types.Add(new EnemyType(name, speed, strength, defense, drop_value, color));
         }
         return types;
     }

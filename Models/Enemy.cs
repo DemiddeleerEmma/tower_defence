@@ -2,12 +2,13 @@ namespace tower_defence;
 
 class Enemy
 {
-    private string name;
+    private string name, color;
     private int strength, defense, drop_value;
     private double speed, progress;
     private bool is_slowed;
 
     public string Name { get { return name; } }
+    public string Color { get { return color; } }
     public int Strength { get { return strength; } }
     public int Defense { get { return defense; } }
     public int DropValue { get { return drop_value; } }
@@ -17,6 +18,7 @@ class Enemy
     public Enemy(EnemyType type)
     {
         this.name = type.Name;
+        this.color = type.Color;
         this.speed = type.Speed;
         this.strength = type.Strength;
         this.defense = type.Defense;
