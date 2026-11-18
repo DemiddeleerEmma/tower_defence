@@ -4,18 +4,14 @@ class WaveManager
 {
     private List<Wave> waves;
     private EnemyFactory factory;
-    private int current_wave;
-    private int spawned_count;
-    private int ticks_since_spawn;
-    private int preparation_time;
-    private int preparation_ticks;
+    private int current_wave, spawned_count, ticks_since_spawn, preparation_time, preparation_ticks;
 
     public int CurrentWave { get { return current_wave; } }
-    public int PreparationTicksLeft { get { return preparation_time - preparation_ticks; } }
     public int TotalWaves { get { return waves.Count; } }
+
     public WaveManager(List<Wave> waves, EnemyFactory factory, int preparation_time)
     {
-        this.waves = waves;
+        this.waves = new List<Wave>(waves);
         this.factory = factory;
         this.preparation_time = preparation_time;
         this.current_wave = 0;
@@ -26,7 +22,7 @@ class WaveManager
 
     public bool IsFinished()
     {
-        return waves.Count == current_wave;
+        return current_wave >= waves.Count;
     }
 
     public Enemy? Update(int enemiesAlive)
@@ -45,7 +41,7 @@ class WaveManager
                 preparation_ticks++;
                 if (preparation_ticks >= preparation_time)
                 {
-                    current_wave += 1;
+                    current_wave++;
                     spawned_count = 0;
                     ticks_since_spawn = 0;
                     preparation_ticks = 0;
