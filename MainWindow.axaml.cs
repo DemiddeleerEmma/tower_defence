@@ -10,17 +10,17 @@ namespace tower_defence;
 
 public partial class MainWindow : Window
 {
+    private const int TickMilliseconds = 50;
+
     private Game game;
+    private Difficulty difficulty;
     private DispatcherTimer timer;
     private MapRenderer mapRenderer = new MapRenderer();
     private EnemyRenderer enemyRenderer = new EnemyRenderer();
     private TowerRenderer towerRenderer = new TowerRenderer();
     private ScoreCalculator scoreCalculator = new ScoreCalculator();
     private IScoreRepository scoreRepository = new TextScoreRepository();
-    private Difficulty difficulty;
-
-    // Case sélectionnée par le joueur (-1 = aucune)
-    private int selectedX = -1;
+    private int selectedX = -1;   // -1 : aucune case sélectionnée
     private int selectedY = -1;
 
     public MainWindow() : this(new Difficulty("Facile", "data/waves_easy.txt", 1))
@@ -31,36 +31,12 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         this.difficulty = difficulty;
+        game = new GameFactory().Create(difficulty);
 
+        GameCanvas.Width = game.Map.XSize * RenderSettings.TileSize;
+        GameCanvas.Height = game.Map.YSize * RenderSettings.TileSize;
+        BaseHealthBar.Maximum = game.PlayerBase.MaxHitPoint;
 
-        // Carte et chemin
-        IMapLoader loader = new TextMapLoader();
-        string mapPath = new RandomMapPicker().PickMap("maps");
-        Map map = loader.Load(System.IO.Path.GetFileNameWithoutExtension(mapPath), mapPath);
-
-        Tile spawn = map.FindTileOfType(TileType.Spawn)!;
-        Tile baseTile = map.FindTileOfType(TileType.Base)!;
-        List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
-
-        // Types d'ennemis et factory
-        IEnemyLoader enemyLoader = new TextEnemyLoader();
-        EnemyFactory factory = new EnemyFactory(enemyLoader.Load("data/enemies.txt"));
-
-        // Vagues
-        IWaveLoader waveLoader = new TextWaveLoader();
-        List<Wave> waves = waveLoader.Load(difficulty.WaveFile);
-        WaveManager waveManager = new WaveManager(waves, factory, 100);
-
-        // Base et jeu
-        Base playerBase = new Base(50);
-        game = new Game(map, path, playerBase, waveManager);
-
-        // Taille de la zone de jeu et barre de vie
-        GameCanvas.Width = map.XSize * RenderSettings.TileSize;
-        GameCanvas.Height = map.YSize * RenderSettings.TileSize;
-        BaseHealthBar.Maximum = playerBase.MaxHitPoint;
-
-        // Clics du joueur
         GameCanvas.PointerPressed += OnCanvasClicked;
         BuyBasicButton.Click += OnBuyBasic;
         BuyArrowButton.Click += OnBuyArrow;
@@ -72,33 +48,17 @@ public partial class MainWindow : Window
         ClosestToBaseButton.Click += OnClosestToBase;
         BackButton.Click += OnBack;
 
-        // Boucle de jeu
         timer = new DispatcherTimer();
-        timer.Interval = TimeSpan.FromMilliseconds(50);
+        timer.Interval = TimeSpan.FromMilliseconds(TickMilliseconds);
         timer.Tick += OnTick;
         timer.Start();
     }
 
-    // ----- Boucle de jeu -----
-
     private void OnTick(object? sender, EventArgs e)
     {
         game.Update();
-
-        // Dessin
-        GameCanvas.Children.Clear();
-        mapRenderer.Draw(game.Map, GameCanvas);
-        enemyRenderer.Draw(game, GameCanvas);
-        towerRenderer.Draw(game, GameCanvas);
-        DrawSelection();
-
-        // Panneaux d'information
-        int wave = Math.Min(game.WaveManager.CurrentWave + 1, game.WaveManager.TotalWaves);
-        WaveText.Text = "Vague " + wave + " / " + game.WaveManager.TotalWaves;
-        GoldText.Text = "Argent : " + game.Gold + "\nScore : " + scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
-        BaseHealthBar.Value = game.PlayerBase.HitPoint;
-        UpdateSelectionText();
-
+        DrawGame();
+        UpdatePanels();
 
         if (game.IsLost())
         {
@@ -110,26 +70,13 @@ public partial class MainWindow : Window
         }
     }
 
-    // ----- Sélection d'une case -----
-
-    private void OnCanvasClicked(object? sender, PointerPressedEventArgs e)
+    private void DrawGame()
     {
-        Point position = e.GetPosition(GameCanvas);
-        int x = (int)(position.X / RenderSettings.TileSize);
-        int y = (int)(position.Y / RenderSettings.TileSize);
-
-        Tile? tile = game.Map.GetTile(x, y);
-
-        if (tile != null && tile.Type == TileType.Buildable)
-        {
-            selectedX = x;
-            selectedY = y;
-        }
-        else
-        {
-            selectedX = -1;
-            selectedY = -1;
-        }
+        GameCanvas.Children.Clear();
+        mapRenderer.Draw(game.Map, GameCanvas);
+        enemyRenderer.Draw(game, GameCanvas);
+        towerRenderer.Draw(game, GameCanvas);
+        DrawSelection();
     }
 
     private void DrawSelection()
@@ -150,13 +97,28 @@ public partial class MainWindow : Window
         GameCanvas.Children.Add(frame);
     }
 
+    private void UpdatePanels()
+    {
+        int wave = Math.Min(game.WaveManager.CurrentWave + 1, game.WaveManager.TotalWaves);
+        WaveText.Text = "Vague " + wave + " / " + game.WaveManager.TotalWaves;
+        GoldText.Text = "Argent : " + game.Gold + "\nScore : " + scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
+        BaseHealthBar.Value = game.PlayerBase.HitPoint;
+        UpdateSelectionText();
+        UpdateButtons();
+    }
+
+    private Tower? GetSelectedTower()
+    {
+        if (selectedX < 0)
+        {
+            return null;
+        }
+        return game.GetTowerAt(selectedX, selectedY);
+    }
+
     private void UpdateSelectionText()
     {
-        Tower? selected = null;
-        if (selectedX >= 0)
-        {
-            selected = game.GetTowerAt(selectedX, selectedY);
-        }
+        Tower? selected = GetSelectedTower();
 
         if (selectedX < 0)
         {
@@ -171,13 +133,17 @@ public partial class MainWindow : Window
             SelectionText.Text = selected.Name + " – niveau " + selected.Level + " / " + Tower.MaxLevel
                                + "\nStratégie : " + selected.Targeting.Name;
         }
+    }
 
-        // Les boutons ne sont actifs que si une tour est sélectionnée
+    private void UpdateButtons()
+    {
+        Tower? selected = GetSelectedTower();
+
         UpgradeButton.IsEnabled = selected != null && selected.CanUpgrade();
+        SellButton.IsEnabled = selected != null;
         WeakestButton.IsEnabled = selected != null;
         ClosestToTowerButton.IsEnabled = selected != null;
         ClosestToBaseButton.IsEnabled = selected != null;
-        SellButton.IsEnabled = selected != null;
 
         if (selected != null && selected.CanUpgrade())
         {
@@ -198,7 +164,25 @@ public partial class MainWindow : Window
         }
     }
 
-    // ----- Achat de tours -----
+    private void OnCanvasClicked(object? sender, PointerPressedEventArgs e)
+    {
+        Point position = e.GetPosition(GameCanvas);
+        int x = (int)(position.X / RenderSettings.TileSize);
+        int y = (int)(position.Y / RenderSettings.TileSize);
+
+        Tile? tile = game.Map.GetTile(x, y);
+
+        if (tile != null && tile.Type == TileType.Buildable)
+        {
+            selectedX = x;
+            selectedY = y;
+        }
+        else
+        {
+            selectedX = -1;
+            selectedY = -1;
+        }
+    }
 
     private void OnBuyBasic(object? sender, RoutedEventArgs e)
     {
@@ -236,14 +220,11 @@ public partial class MainWindow : Window
         }
     }
 
-    // ----- Amélioration et vente -----
-
     private void OnUpgrade(object? sender, RoutedEventArgs e)
     {
-        Tower? tower = game.GetTowerAt(selectedX, selectedY);
+        Tower? tower = GetSelectedTower();
         if (tower == null)
         {
-            MessageText.Text = "Sélectionne d'abord une tour.";
             return;
         }
 
@@ -253,23 +234,21 @@ public partial class MainWindow : Window
         }
         else
         {
-            MessageText.Text = "Impossible : niveau maximum ou pas assez d'or.";
+            MessageText.Text = "Impossible : pas assez d'or.";
         }
     }
 
     private void OnSell(object? sender, RoutedEventArgs e)
     {
-        Tower? tower = game.GetTowerAt(selectedX, selectedY);
+        Tower? tower = GetSelectedTower();
         if (tower == null)
         {
-            MessageText.Text = "Sélectionne d'abord une tour.";
             return;
         }
 
         game.SellTower(tower);
         MessageText.Text = "";
     }
-    // ----- Stratégies de ciblage -----
 
     private void OnWeakest(object? sender, RoutedEventArgs e)
     {
@@ -288,27 +267,19 @@ public partial class MainWindow : Window
 
     private void SetStrategy(ITargetingStrategy strategy)
     {
-        Tower? tower = game.GetTowerAt(selectedX, selectedY);
-        if (tower == null)
+        Tower? tower = GetSelectedTower();
+        if (tower != null)
         {
-            MessageText.Text = "Sélectionne d'abord une tour.";
-            return;
+            tower.Targeting = strategy;
         }
-
-        tower.Targeting = strategy;
-        MessageText.Text = "";
     }
-
-    // ----- Fin de partie -----
 
     private void EndGame(string result)
     {
         timer.Stop();
-
         int score = scoreCalculator.Compute(game, difficulty.ScoreMultiplier);
 
-        // Record battu ? On regarde AVANT d'enregistrer le nouveau score
-        List<HighScore> best = scoreRepository.GetTop(1);
+        List<HighScore> best = scoreRepository.GetTop(1);   // lu avant d'enregistrer le nouveau score
         bool isRecord = best.Count == 0 || score > best[0].Score;
 
         string date = DateTime.Now.ToString("yyyy-MM-dd");
@@ -323,14 +294,12 @@ public partial class MainWindow : Window
         {
             MessageText.Text = "Record à battre : " + best[0].Score + " pts";
         }
-
         BackButton.IsVisible = true;
     }
 
     private void OnBack(object? sender, RoutedEventArgs e)
     {
-        StartWindow start = new StartWindow();
-        start.Show();
+        new StartWindow().Show();
         Close();
     }
 }

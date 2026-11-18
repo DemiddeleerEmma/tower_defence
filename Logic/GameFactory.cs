@@ -1,0 +1,30 @@
+namespace tower_defence;
+
+class GameFactory
+{
+    private const int BaseHitPoints = 50;
+    private const int PreparationTicks = 100;
+
+    public Game Create(Difficulty difficulty)
+    {
+        IMapLoader mapLoader = new TextMapLoader();
+        string mapPath = new RandomMapPicker().PickMap("maps");
+        Map map = mapLoader.Load(Path.GetFileNameWithoutExtension(mapPath), mapPath);
+
+        Tile? spawn = map.FindTileOfType(TileType.Spawn);
+        Tile? baseTile = map.FindTileOfType(TileType.Base);
+        if (spawn == null || baseTile == null)
+        {
+            throw new InvalidOperationException("La carte " + map.Name + " doit contenir un S et un B.");
+        }
+        List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
+
+        IEnemyLoader enemyLoader = new TextEnemyLoader();
+        EnemyFactory enemyFactory = new EnemyFactory(enemyLoader.Load("data/enemies.txt"));
+
+        IWaveLoader waveLoader = new TextWaveLoader();
+        WaveManager waveManager = new WaveManager(waveLoader.Load(difficulty.WaveFile), enemyFactory, PreparationTicks);
+
+        return new Game(map, path, new Base(BaseHitPoints), waveManager);
+    }
+}
