@@ -2,6 +2,10 @@ namespace tower_defence;
 
 public class Difficulty
 {
+    public static readonly Difficulty Easy = new Difficulty("Facile", "data/waves_easy.txt", 1);
+    public static readonly Difficulty Medium = new Difficulty("Moyen", "data/waves_medium.txt", 2);
+    public static readonly Difficulty Hard = new Difficulty("Difficile", "data/waves_hard.txt", 3);
+
     private string name, wave_file;
     private int score_multiplier;
 

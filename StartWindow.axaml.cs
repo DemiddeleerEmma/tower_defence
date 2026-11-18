@@ -5,18 +5,12 @@ namespace tower_defence;
 
 public partial class StartWindow : Window
 {
-    private Difficulty easy = new Difficulty("Facile", "data/waves_easy.txt", 1);
-    private Difficulty medium = new Difficulty("Moyen", "data/waves_medium.txt", 2);
-    private Difficulty hard = new Difficulty("Difficile", "data/waves_hard.txt", 3);
-    private Difficulty selected;
+    private Difficulty selected = Difficulty.Easy;
 
     public StartWindow()
     {
         InitializeComponent();
-
-        selected = easy;
         UpdateDifficultyText();
-
         JokeText.Text = new JokeProvider().PickRandom("data/jokes.txt");
         ShowScores();
 
@@ -54,26 +48,25 @@ public partial class StartWindow : Window
 
     private void OnEasy(object? sender, RoutedEventArgs e)
     {
-        selected = easy;
+        selected = Difficulty.Easy;
         UpdateDifficultyText();
     }
 
     private void OnMedium(object? sender, RoutedEventArgs e)
     {
-        selected = medium;
+        selected = Difficulty.Medium;
         UpdateDifficultyText();
     }
 
     private void OnHard(object? sender, RoutedEventArgs e)
     {
-        selected = hard;
+        selected = Difficulty.Hard;
         UpdateDifficultyText();
     }
 
     private void OnStart(object? sender, RoutedEventArgs e)
     {
-        MainWindow game = new MainWindow(selected);
-        game.Show();
+        new MainWindow(selected).Show();
         Close();
     }
 }

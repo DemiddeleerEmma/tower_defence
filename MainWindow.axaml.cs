@@ -23,7 +23,7 @@ public partial class MainWindow : Window
     private int selectedX = -1;   // -1 : aucune case sélectionnée
     private int selectedY = -1;
 
-    public MainWindow() : this(new Difficulty("Facile", "data/waves_easy.txt", 1))
+    public MainWindow() : this(Difficulty.Easy)
     {
     }
 
