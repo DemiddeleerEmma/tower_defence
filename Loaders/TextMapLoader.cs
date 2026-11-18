@@ -12,10 +12,14 @@ class TextMapLoader : IMapLoader
 
         for (int y = 0; y < y_size; y++)
         {
+            if (lines[y].Length != x_size)
+            {
+                throw new FormatException("Carte " + path + ", ligne " + (y + 1) + " : longueur incorrecte.");
+            }
+
             for (int x = 0; x < x_size; x++)
             {
-                char c = lines[y][x];
-                map.SetTileType(x, y, CharToTileType(c));
+                map.SetTileType(x, y, CharToTileType(lines[y][x]));
             }
         }
         return map;
@@ -29,7 +33,6 @@ class TextMapLoader : IMapLoader
             case 'B': return TileType.Base;
             case '#': return TileType.Buildable;
             case '.': return TileType.Path;
-            case '-': return TileType.Grass;
             default: return TileType.Grass;
         }
     }
