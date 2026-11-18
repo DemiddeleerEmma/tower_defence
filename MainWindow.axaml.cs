@@ -26,7 +26,8 @@ public partial class MainWindow : Window
 
         // Carte et chemin
         IMapLoader loader = new TextMapLoader();
-        Map map = loader.Load(1, "Spirale", "maps/map2.txt");
+        string mapPath = new RandomMapPicker().PickMap("maps");
+        Map map = loader.Load(1, System.IO.Path.GetFileNameWithoutExtension(mapPath), mapPath);
 
         Tile spawn = map.FindTileOfType(TileType.Spawn)!;
         Tile baseTile = map.FindTileOfType(TileType.Base)!;
