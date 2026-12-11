@@ -17,7 +17,7 @@ class GameFactory
 
     public Game Create(Difficulty difficulty)
     {
-        string mapPath = new RandomMapPicker().PickMap("maps");
+        string mapPath = new RandomMapPicker().PickMap(AppPaths.Resolve("maps"));
         Map map = mapLoader.Load(Path.GetFileNameWithoutExtension(mapPath), mapPath);
 
         Tile? spawn = map.FindTileOfType(TileType.Spawn);
@@ -28,9 +28,9 @@ class GameFactory
         }
         List<Tile> path = new PathFinder().FindPath(map, spawn, baseTile);
 
-        EnemyFactory enemyFactory = new EnemyFactory(enemyLoader.Load("data/enemies.txt"));
+        EnemyFactory enemyFactory = new EnemyFactory(enemyLoader.Load(AppPaths.Resolve("data/enemies.txt")));
 
-        WaveManager waveManager = new WaveManager(waveLoader.Load(difficulty.WaveFile), enemyFactory, PreparationTicks, difficulty.HealthGrowth);
+        WaveManager waveManager = new WaveManager(waveLoader.Load(AppPaths.Resolve(difficulty.WaveFile)), enemyFactory, PreparationTicks, difficulty.HealthGrowth);
 
         return new Game(map, path, new Base(BaseHitPoints), waveManager);
     }

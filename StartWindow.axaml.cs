@@ -11,7 +11,7 @@ public partial class StartWindow : Window
     {
         InitializeComponent();
         UpdateDifficultyText();
-        JokeText.Text = new JokeProvider().PickRandom("data/jokes.txt");
+        JokeText.Text = new JokeProvider().PickRandom(AppPaths.Resolve("data/jokes.txt"));
         ShowScores();
 
         EasyButton.Click += OnEasy;
