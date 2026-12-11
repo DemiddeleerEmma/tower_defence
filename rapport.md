@@ -276,7 +276,7 @@ interface ITargetingStrategy
 }
 ```
 
-Pour changer de stratégie en cours de partie, il suffit de remplacer l'objet dans la propriété `Targeting` de la tour. Pour en ajouter une, il suffit d'écrire une nouvelle classe, sans toucher aux tours et un bouton dans l'interface pour la proposer au joueur.
+Pour changer de stratégie en cours de partie, il suffit de remplacer l'objet dans la propriété `Targeting` de la tour. Pour en ajouter une, il suffit d'écrire une nouvelle classe sans toucher aux tours, puis d'ajouter un bouton dans l'interface pour la proposer au joueur.
 
 ### 6.2 Factory
 
@@ -295,4 +295,46 @@ interface ITowerFactory
 }
 ```
 
-La création se fait ainsi à un seul endroit. `MainWindow` crée les boutons d'achat à partir du catalogue, sans connaître les tours. Pour ajouter une tour, je n'ai donc pas besoin de modifier l'interface il suffit d'écrire la classe, sa fabrique, et d'ajouter celle-ci à TowerCatalog.
+La création se fait ainsi à un seul endroit. `MainWindow` crée les boutons d'achat à partir du catalogue, sans connaître les tours. Pour ajouter une tour, je n'ai donc pas besoin de modifier l'interface : il suffit d'écrire la classe et sa fabrique, puis de l'ajouter à TowerCatalog.
+
+## 7. Principes SOLID
+
+SOLID regroupe cinq principes de conception orientée objet qui rendent le code plus facile à comprendre, à maintenir et à faire évoluer.
+
+### 7.1 Single Responsibility
+
+Une classe ne doit avoir qu'une seule responsabilité.
+
+Dans mon jeu, chaque classe a un rôle précis : `PathFinder` trouve le chemin, `ScoreCalculator` calcule le score, les loaders lisent les fichiers et les renderers dessinent. Si je change la façon de calculer le score, je ne touche qu'à `ScoreCalculator`.
+
+### 7.2 Open/Closed
+
+Une classe doit être ouverte à l'extension mais fermée à la modification : on doit pouvoir ajouter un comportement sans changer le code qui fonctionne déjà.
+
+Pour ajouter une tour, il suffit d'écrire sa classe et sa fabrique, puis d'ajouter une ligne dans `TowerCatalog`. `Game` et `MainWindow` ne changent pas. Une nouvelle stratégie ou un nouvel effet s'écrit comme une classe qui implémente l'interface, sans modifier `Tower` ni `Enemy`. Il reste à l'utiliser : un bouton dans l'interface pour une stratégie, une tour qui applique l'effet. Pour ajouter un ennemi ou une vague, je modifie seulement les fichiers texte, sans toucher au C#.
+
+### 7.3 Liskov Substitution
+
+Un objet d'une classe enfant doit pouvoir remplacer un objet de la classe parent sans que le programme ne casse.
+
+`Game` manipule une liste de `Tower` et appelle `Attack`, `Reload` ou `Upgrade` sans savoir s'il s'agit d'une `BasicTower`, d'une `ArrowTower` ou d'une `SlowTower`. Chaque tour respecte le même contrat, donc le jeu fonctionne avec n'importe laquelle.
+
+### 7.4 Interface Segregation
+
+Une classe ne doit pas être obligée d'implémenter des méthodes dont elle n'a pas besoin.
+
+Mes interfaces sont petites et précises : `ITargetingStrategy` sert à choisir une cible, `IStatusEffect` à modifier un ennemi, `ITowerFactory` à créer une tour, et chaque loader ne lit qu'un type de fichier. Chaque classe n'implémente que les méthodes dont elle a besoin.
+
+### 7.5 Dependency Inversion
+
+Une classe doit dépendre d'abstractions (des interfaces), pas de classes concrètes.
+
+Par exemple, `GameFactory` ne sait pas comment les fichiers sont lus. Elle reçoit dans son constructeur des objets qui implémentent `IMapLoader`, `IEnemyLoader` et `IWaveLoader` :
+
+```csharp
+public GameFactory(IMapLoader mapLoader, IEnemyLoader enemyLoader, IWaveLoader waveLoader)
+```
+
+Si je voulais lire les cartes depuis un fichier JSON, il me suffirait d'écrire une nouvelle classe qui implémente `IMapLoader`, sans modifier `GameFactory`. De la même façon, `Enemy` dépend de `IStatusEffect`, et `Tower` utilise `ITargetingStrategy` pour cibler. Seule la stratégie par défaut est choisie dans le constructeur de `Tower`.
+
+Les implémentations concrètes des loaders et du stockage des scores (`TextMapLoader`, `TextScoreRepository`…) ne sont construites que dans `MainWindow` et `StartWindow`. Celles des fabriques de tours ne le sont que dans `TowerCatalog`.
