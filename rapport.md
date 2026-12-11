@@ -338,3 +338,96 @@ public GameFactory(IMapLoader mapLoader, IEnemyLoader enemyLoader, IWaveLoader w
 Si je voulais lire les cartes depuis un fichier JSON, il me suffirait d'écrire une nouvelle classe qui implémente `IMapLoader`, sans modifier `GameFactory`. De la même façon, `Enemy` dépend de `IStatusEffect`, et `Tower` utilise `ITargetingStrategy` pour cibler. Seule la stratégie par défaut est choisie dans le constructeur de `Tower`.
 
 Les implémentations concrètes des loaders et du stockage des scores (`TextMapLoader`, `TextScoreRepository`…) ne sont construites que dans `MainWindow` et `StartWindow`. Celles des fabriques de tours ne le sont que dans `TowerCatalog`.
+
+## 8. Démonstration de l'extensibilité
+
+Attention: les deux exemples ci-dessous ne sont pas inclus dans le jeu rendu : ils servent seulement à illustrer la procédure !
+
+### 8.1 Ajouter un ennemi
+
+Il suffit d'ajouter une ligne dans `data/enemies.txt`. Les colonnes sont : nom, vitesse, force, défense, or et couleur.
+
+```
+Dragon;0.2;30;80;20;#FF8C00
+```
+
+On peut ensuite utiliser le nom `Dragon` dans un fichier de vagues. Aucune ligne de C# n'est modifiée.
+
+### 8.2 Ajouter une tour et un effet de statut
+
+Pour ajouter une tour poison, qui empoisonne sa cible et lui fait perdre des points de vie à chaque tick, il faut quatre choses.
+
+D'abord, un nouvel effet qui implémente `IStatusEffect`. Il ne ralentit pas l'ennemi, mais lui inflige des dégâts à chaque mise à jour :
+
+```csharp
+class PoisonEffect : IStatusEffect
+{
+    private int damage_per_tick;
+    private int remaining_ticks;
+
+    public string Name { get { return "Poison"; } }
+    public double SpeedMultiplier { get { return 1.0; } }
+    public bool IsFinished { get { return remaining_ticks <= 0; } }
+
+    public PoisonEffect(int damage_per_tick, int duration)
+    {
+        this.damage_per_tick = damage_per_tick;
+        this.remaining_ticks = duration;
+    }
+
+    public void Update(Enemy enemy)
+    {
+        enemy.TakeDamage(damage_per_tick);
+        remaining_ticks--;
+    }
+}
+```
+
+Ensuite, la tour, qui hérite de `Tower` et applique l'effet à sa cible :
+
+```csharp
+class PoisonTower : Tower
+{
+    private int poison_damage;
+
+    public override string Color { get { return "#32CD32"; } }
+    public override string Symbol { get { return "P"; } }
+
+    public PoisonTower(int x, int y) : base("Poison", x, y, 2.0, 2, 15, 70)
+    {
+        this.poison_damage = 1;
+    }
+
+    public override void Attack(List<Enemy> inRange, Game game)
+    {
+        Enemy target = Targeting.SelectTarget(this, inRange, game);
+        target.TakeDamage(Damage);
+        target.AddEffect(new PoisonEffect(poison_damage, 40));
+    }
+
+    protected override void ApplyUpgrade()
+    {
+        poison_damage += 1;
+    }
+}
+```
+
+Puis sa fabrique :
+
+```csharp
+class PoisonTowerFactory : ITowerFactory
+{
+    public Tower Create(int x, int y)
+    {
+        return new PoisonTower(x, y);
+    }
+}
+```
+
+Enfin, une ligne dans le constructeur de `TowerCatalog` :
+
+```csharp
+factories.Add(new PoisonTowerFactory());
+```
+
+Le bouton d'achat apparaît automatiquement. `Enemy` applique déjà tous ses effets dans `Move()`, et `Game` retire déjà les ennemis morts, même s'ils meurent du poison. Aucune de ces deux classes n'est modifiée. Si une tour réempoisonne un ennemi déjà empoisonné, `AddEffect` remplace l'ancien effet par le nouveau au lieu de les cumuler.
