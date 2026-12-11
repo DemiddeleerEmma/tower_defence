@@ -27,9 +27,7 @@
         <StackPanel Grid.Row="1" Grid.Column="2" Spacing="10">
             <TextBlock Text="Tour" FontSize="22" FontWeight="Bold" />
             <TextBlock x:Name="SelectionText" Text="Aucune case sélectionnée" TextWrapping="Wrap" />
-            <Button x:Name="BuyBasicButton" Content="Normale (30)" HorizontalAlignment="Stretch" />
-            <Button x:Name="BuyArrowButton" Content="Archers (50)" HorizontalAlignment="Stretch" />
-            <Button x:Name="BuySlowButton" Content="Givre (60)" HorizontalAlignment="Stretch" />
+            <StackPanel x:Name="BuildPanel" Spacing="10" />
             <Button x:Name="UpgradeButton" Content="Améliorer" HorizontalAlignment="Stretch" />
             <Button x:Name="SellButton" Content="Vendre" HorizontalAlignment="Stretch" />
             <TextBlock x:Name="MessageText" Text="" Foreground="OrangeRed" TextWrapping="Wrap" />

@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private IScoreRepository scoreRepository = new TextScoreRepository();
     private int selectedX = -1;   // -1 : aucune case sélectionnée
     private int selectedY = -1;
+    private TowerCatalog catalog = new TowerCatalog();
 
     public MainWindow() : this(Difficulty.Easy)
     {
@@ -38,9 +39,6 @@ public partial class MainWindow : Window
         BaseHealthBar.Maximum = game.PlayerBase.MaxHitPoint;
 
         GameCanvas.PointerPressed += OnCanvasClicked;
-        BuyBasicButton.Click += OnBuyBasic;
-        BuyArrowButton.Click += OnBuyArrow;
-        BuySlowButton.Click += OnBuySlow;
         UpgradeButton.Click += OnUpgrade;
         SellButton.Click += OnSell;
         WeakestButton.Click += OnWeakest;
@@ -52,6 +50,17 @@ public partial class MainWindow : Window
         timer.Interval = TimeSpan.FromMilliseconds(TickMilliseconds);
         timer.Tick += OnTick;
         timer.Start();
+
+        foreach (ITowerFactory factory in catalog.Factories)
+        {
+            Tower sample = factory.Create(0, 0);
+            Button button = new Button();
+            button.Content = sample.Name + " (" + sample.Cost + ")";
+            button.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch;
+            button.Tag = factory;
+            button.Click += OnBuy;
+            BuildPanel.Children.Add(button);
+        }
     }
 
     private void OnTick(object? sender, EventArgs e)
@@ -184,27 +193,13 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnBuyBasic(object? sender, RoutedEventArgs e)
+    private void OnBuy(object? sender, RoutedEventArgs e)
     {
+        Button button = (Button)sender!;
+        ITowerFactory factory = (ITowerFactory)button.Tag!;
         if (selectedX >= 0)
         {
-            TryBuild(new BasicTower(selectedX, selectedY));
-        }
-    }
-
-    private void OnBuyArrow(object? sender, RoutedEventArgs e)
-    {
-        if (selectedX >= 0)
-        {
-            TryBuild(new ArrowTower(selectedX, selectedY));
-        }
-    }
-
-    private void OnBuySlow(object? sender, RoutedEventArgs e)
-    {
-        if (selectedX >= 0)
-        {
-            TryBuild(new SlowTower(selectedX, selectedY));
+            TryBuild(factory.Create(selectedX, selectedY));
         }
     }
 
