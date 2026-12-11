@@ -431,3 +431,11 @@ factories.Add(new PoisonTowerFactory());
 ```
 
 Le bouton d'achat apparaît automatiquement. `Enemy` applique déjà tous ses effets dans `Move()`, et `Game` retire déjà les ennemis morts, même s'ils meurent du poison. Aucune de ces deux classes n'est modifiée. Si une tour réempoisonne un ennemi déjà empoisonné, `AddEffect` remplace l'ancien effet par le nouveau au lieu de les cumuler.
+
+## 9. Conclusion
+
+Le jeu répond aux exigences principales de la consigne : carte chargée depuis un fichier, trois types de tours (construction, amélioration, revente), trois types d'ennemis, vagues configurables, trois stratégies de ciblage, victoire et défaite, scores sauvegardés, et trois niveaux de difficulté comme fonctionnalité supplémentaire.
+
+La séparation entre `Models`, `Logic`, `Loaders` et `Views` rend la logique indépendante d'Avalonia. Grâce aux interfaces et à l'héritage, on peut ajouter des tours, des ennemis et des effets sans modifier `Game` (section 8).
+
+Le projet a des limites : l'interface est en code-behind et n'utilise pas MVVM, les boutons de stratégie et de difficulté sont écrits en dur, et les statistiques des tours sont dans le code. Les pistes d'amélioration sont de décrire les tours dans un fichier, et de passer à MVVM.
