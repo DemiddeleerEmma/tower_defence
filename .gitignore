@@ -480,3 +480,5 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+Claude outputs/parcours_code.pdf
+Claude outputs/parcours_code_source.zip
