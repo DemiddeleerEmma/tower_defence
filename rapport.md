@@ -2,15 +2,15 @@
 
 ## 1. Introduction
 
-Ce projet a été réalisé en C# avec Avalonia UI dans le cadre du cours de Programmation orientée objet (POO).
+J'ai réalisé ce projet en C# avec Avalonia UI, dans le cadre du cours de Programmation orientée objet (POO).
 
 Un Tower Defense est un jeu vidéo de stratégie où le joueur doit empêcher des vagues d'ennemis d'atteindre sa base, au bout d'un chemin. Pour y parvenir, il construit et améliore des tours défensives, sur des emplacements marqués le long du chemin. Chaque ennemi vaincu rapporte de l'argent qui permet d'acheter ou de renforcer des défenses.
 
-Le jeu propose plusieurs types de tours, d'ennemis, un système de cartes tirées au sort, différentes stratégies et trois niveaux de difficulté (facile, moyen, difficile).
+Mon jeu propose trois types de tours, trois types d'ennemis, six cartes tirées au sort, trois stratégies de ciblage et trois niveaux de difficulté.
 
 ## 2. Fonctionnalité supplémentaire : les niveaux de difficulté
 
-Avant de lancer une partie, le joueur choisit un niveau de difficulté : Facile, Moyen ou Difficile. Ce choix change trois choses :
+Comme fonctionnalité supplémentaire, j'ai ajouté trois niveaux de difficulté. Avant de lancer une partie, le joueur choisit entre Facile, Moyen et Difficile. Ce choix change trois choses :
 
 |                             | Facile   | Moyen     | Difficile |
 | --------------------------- | -------- | --------- | --------- |
@@ -18,11 +18,11 @@ Avant de lancer une partie, le joueur choisit un niveau de difficulté : Facile,
 | Croissance des PV par vague | × 1,0    | × 1,2     | × 1,3     |
 | Multiplicateur de score     | × 1      | × 2       | × 3       |
 
-À chaque vague, les points de vie des ennemis sont multipliés par `1 + croissance × numéro de la vague`. Par exemple, à la 7ᵉ vague d'une partie en difficultée moyenne, les PV de l'ennemi seront multipliés par 1+7\*1,2 = 9,4.
+À chaque vague, les points de vie des ennemis sont multipliés par `1 + croissance × numéro de la vague`, en comptant les vagues à partir de 0. Par exemple, à la 7ᵉ vague d'une partie en difficulté moyenne, les PV des ennemis sont multipliés par 1 + 1,2 × 6 = 8,2.
 
 À la fin d'une partie, le niveau choisi est enregistré avec le score et affiché dans le classement de l'écran d'accueil.
 
-Les trois niveaux sont des instances `static readonly` de la classe `Difficulty`. Pour ajouter un niveau, il suffit d'écrire une ligne de code et un fichier de vagues.
+J'ai défini les trois niveaux comme des instances `static readonly` de la classe `Difficulty`. Pour ajouter un niveau, il suffit donc d'écrire une ligne de code et un fichier de vagues.
 
 ## 3. Diagramme de classes
 
@@ -150,17 +150,17 @@ direction TB
     ITargetingStrategy <|.. ClosestToBaseTargeting
 ```
 
-Ce diagramme présente les classes principales du jeu.
+Ce diagramme présente les classes principales de mon jeu.
 
 `Game` est au centre : il contient la base, les tours et les ennemis, qui n'existent que pendant la partie (composition). La carte et le `WaveManager` lui sont fournis par `GameFactory`, qui assemble la partie (agrégation). La carte est composée de cases, et chaque case a un type (`TileType`).
 
-Le `WaveManager` parcours les vagues et demande à `EnemyFactory` de créer les ennemis à partir de leur `EnemyType`. Un ennemi peut subir des effets de statut via l'interface `IStatusEffect`, comme le ralentissement (`SlowEffect`) appliqué par la tour de givre.
+Le `WaveManager` parcourt les vagues et demande à `EnemyFactory` de créer les ennemis à partir de leur `EnemyType`. Un ennemi peut subir des effets de statut via l'interface `IStatusEffect`, comme le ralentissement (`SlowEffect`) appliqué par la tour de givre.
 
 `Tower` est une classe abstraite : chaque tour définit sa propre attaque (`Attack`) et sa propre amélioration (`ApplyUpgrade`). Pour choisir sa cible, une tour utilise une stratégie qui implémente `ITargetingStrategy`. Le joueur peut changer cette stratégie pendant la partie.
 
 ## 4. Diagramme de séquence
 
-Ce diagramme montre un tick de la boucle de jeu, qui revient toutes les 50 ms. L'interface délègue tout à `Game.Update()`.
+Ce diagramme montre un tick de la boucle de jeu, qui revient toutes les 50 ms. L'interface ne contient pas de logique de jeu : elle délègue tout à `Game.Update()`.
 
 ```mermaid
 sequenceDiagram
@@ -295,11 +295,11 @@ interface ITowerFactory
 }
 ```
 
-La création se fait ainsi à un seul endroit. `MainWindow` crée les boutons d'achat à partir du catalogue, sans connaître les tours. Pour ajouter une tour, je n'ai donc pas besoin de modifier l'interface : il suffit d'écrire la classe et sa fabrique, puis de l'ajouter à TowerCatalog.
+La création se fait ainsi à un seul endroit. `MainWindow` crée les boutons d'achat à partir du catalogue, sans connaître les tours. Pour ajouter une tour, je n'ai donc pas besoin de modifier l'interface : il suffit d'écrire la classe et sa fabrique, puis de l'ajouter à `TowerCatalog`.
 
 ## 7. Principes SOLID
 
-SOLID regroupe cinq principes de conception orientée objet qui rendent le code plus facile à comprendre, à maintenir et à faire évoluer.
+SOLID regroupe cinq principes de conception orientée objet qui rendent le code plus facile à comprendre, à maintenir et à faire évoluer. Voici comment je les ai appliqués.
 
 ### 7.1 Single Responsibility
 
@@ -341,7 +341,7 @@ Les implémentations concrètes des loaders et du stockage des scores (`TextMapL
 
 ## 8. Démonstration de l'extensibilité
 
-Attention: les deux exemples ci-dessous ne sont pas inclus dans le jeu rendu : ils servent seulement à illustrer la procédure !
+Pour montrer que mon code est facile à étendre, voici comment ajouter un ennemi et une tour. Ces deux exemples ne font pas partie du jeu rendu : ils servent uniquement à illustrer la démarche.
 
 ### 8.1 Ajouter un ennemi
 
@@ -351,11 +351,11 @@ Il suffit d'ajouter une ligne dans `data/enemies.txt`. Les colonnes sont : nom, 
 Dragon;0.2;30;80;20;#FF8C00
 ```
 
-On peut ensuite utiliser le nom `Dragon` dans un fichier de vagues. Aucune ligne de C# n'est modifiée.
+Je peux ensuite utiliser le nom `Dragon` dans un fichier de vagues, sans modifier une seule ligne de C#.
 
 ### 8.2 Ajouter une tour et un effet de statut
 
-Pour ajouter une tour poison, qui empoisonne sa cible et lui fait perdre des points de vie à chaque tick, il faut quatre choses.
+Pour ajouter une tour poison, qui empoisonne sa cible et lui fait perdre des points de vie à chaque tick, il me faut quatre éléments.
 
 D'abord, un nouvel effet qui implémente `IStatusEffect`. Il ne ralentit pas l'ennemi, mais lui inflige des dégâts à chaque mise à jour :
 
@@ -434,8 +434,10 @@ Le bouton d'achat apparaît automatiquement. `Enemy` applique déjà tous ses ef
 
 ## 9. Conclusion
 
-Le jeu répond aux exigences principales de la consigne : carte chargée depuis un fichier, trois types de tours (construction, amélioration, revente), trois types d'ennemis, vagues configurables, trois stratégies de ciblage, victoire et défaite, scores sauvegardés, et trois niveaux de difficulté comme fonctionnalité supplémentaire.
+Mon jeu répond aux exigences principales de la consigne : carte chargée depuis un fichier, trois types de tours (construction, amélioration, revente), trois types d'ennemis, vagues configurables, trois stratégies de ciblage, victoire et défaite, scores sauvegardés, et trois niveaux de difficulté comme fonctionnalité supplémentaire.
 
-La séparation entre `Models`, `Logic`, `Loaders` et `Views` rend la logique indépendante d'Avalonia. Grâce aux interfaces et à l'héritage, on peut ajouter des tours, des ennemis et des effets sans modifier `Game` (section 8).
+J'ai séparé le code en quatre dossiers (`Models`, `Logic`, `Loaders` et `Views`), ce qui rend la logique indépendante d'Avalonia. Grâce aux interfaces et à l'héritage, je peux ajouter des tours, des ennemis et des effets sans modifier `Game` (section 8).
 
-Le projet a des limites : l'interface est en code-behind et n'utilise pas MVVM, les boutons de stratégie et de difficulté sont écrits en dur, et les statistiques des tours sont dans le code. Les pistes d'amélioration sont de décrire les tours dans un fichier, et de passer à MVVM.
+Mon projet a aussi des limites : l'interface est écrite en code-behind et n'utilise pas MVVM, les boutons de stratégie et de difficulté sont écrits en dur, et les statistiques des tours sont dans le code. Pour l'améliorer, je décrirais les tours dans un fichier, comme les ennemis, et je passerais à MVVM.
+
+Ce projet m'a surtout appris à organiser un programme en classes qui ont chacune un rôle clair, et à utiliser les interfaces pour le rendre facile à faire évoluer.
