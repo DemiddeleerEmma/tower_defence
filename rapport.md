@@ -233,3 +233,27 @@ sequenceDiagram
 4. **Nettoyage** : les ennemis morts sont retirés et rapportent de l'or et des points au joueur.
 
 Enfin, `MainWindow` redessine l'écran, puis vérifie si la partie est gagnée ou perdue.
+
+## 5. Diagramme d'activité
+
+Ce diagramme décrit le déroulement d'une partie, du point de vue du joueur.
+
+```mermaid
+flowchart TD
+    debut((●)) --> accueil[Afficher l'accueil]
+    accueil --> choix[Choisir la difficulté]
+    choix --> lancer[Lancer la partie]
+    lancer --> preparer[Préparer la défense]
+    preparer --> vague[Repousser la vague]
+    vague --> test{" "}
+    test -- "[base détruite]" --> defaite[Défaite]
+    test -- "[vagues restantes]" --> preparer
+    test -- "[dernière vague repoussée]" --> victoire[Victoire]
+    defaite --> fusion{" "}
+    victoire --> fusion
+    fusion --> score[Enregistrer le score]
+    score --> retour[Revenir à l'accueil]
+    retour --> fin((◉))
+```
+
+La partie commence sur l'écran d'accueil, où le joueur choisit la difficulté puis lance le jeu. Il prépare ensuite sa défense et repousse la vague d'ennemis. Si la base est détruite, la partie est perdue. S'il reste des vagues, le joueur retourne à la préparation, et s'il vient de repousser la dernière vague, il gagne. Dans les deux cas, le score est enregistré avant le retour à l'accueil.
