@@ -5,7 +5,7 @@ class Enemy
     private string name, color;
     private int strength, defense, drop_value;
     private double speed, progress;
-    private bool is_slowed;
+    private List<IStatusEffect> effects;
 
     public string Name { get { return name; } }
     public string Color { get { return color; } }
@@ -24,12 +24,29 @@ class Enemy
         this.defense = (int)Math.Round(type.Defense * healthMultiplier);
         this.drop_value = type.DropValue;
         this.progress = 0;
-        this.is_slowed = false;
+        this.effects = new List<IStatusEffect>();
     }
 
     public void Move()
     {
-        progress += speed;
+        double multiplier = 1.0;
+        List<IStatusEffect> finished = new List<IStatusEffect>();
+
+        foreach (IStatusEffect effect in effects)
+        {
+            multiplier *= effect.SpeedMultiplier;
+            effect.Update(this);
+            if (effect.IsFinished)
+            {
+                finished.Add(effect);
+            }
+        }
+        foreach (IStatusEffect effect in finished)
+        {
+            effects.Remove(effect);
+        }
+
+        progress += speed * multiplier;
     }
 
     public void TakeDamage(int damage)
@@ -41,13 +58,17 @@ class Enemy
         }
     }
 
-    public void ApplySlow(double factor)
+    public void AddEffect(IStatusEffect effect)
     {
-        if (!is_slowed)
+        for (int i = 0; i < effects.Count; i++)
         {
-            speed *= factor;
-            is_slowed = true;
+            if (effects[i].Name == effect.Name)
+            {
+                effects[i] = effect;
+                return;
+            }
         }
+        effects.Add(effect);
     }
 
     public bool IsDead()

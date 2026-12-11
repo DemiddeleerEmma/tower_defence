@@ -16,7 +16,7 @@ class SlowTower : Tower
     {
         Enemy target = Targeting.SelectTarget(this, inRange, game);
         target.TakeDamage(Damage);
-        target.ApplySlow(slow_factor);
+        target.AddEffect(new SlowEffect(slow_factor, 60));
     }
 
     protected override void ApplyUpgrade()
