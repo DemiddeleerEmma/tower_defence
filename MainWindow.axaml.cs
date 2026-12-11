@@ -32,7 +32,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         this.difficulty = difficulty;
-        game = new GameFactory().Create(difficulty);
+        game = new GameFactory(new TextMapLoader(), new TextEnemyLoader(), new TextWaveLoader()).Create(difficulty);
 
         GameCanvas.Width = game.Map.XSize * RenderSettings.TileSize;
         GameCanvas.Height = game.Map.YSize * RenderSettings.TileSize;
