@@ -257,3 +257,42 @@ flowchart TD
 ```
 
 La partie commence sur l'écran d'accueil, où le joueur choisit la difficulté puis lance le jeu. Il prépare ensuite sa défense et repousse la vague d'ennemis. Si la base est détruite, la partie est perdue. S'il reste des vagues, le joueur retourne à la préparation, et s'il vient de repousser la dernière vague, il gagne. Dans les deux cas, le score est enregistré avant le retour à l'accueil.
+
+## 6. Design patterns
+
+Un design pattern est une solution reconnue à un problème de conception qui revient souvent. Il décrit comment organiser les classes et leurs relations pour rendre le code plus souple et plus facile à faire évoluer.
+
+### 6.1 Strategy
+
+Une tour doit pouvoir choisir sa cible de plusieurs façons, et le joueur doit pouvoir changer ce choix pendant la partie. Si j'avais mis tous les cas dans `Tower` avec des `if`, la classe serait devenue lourde et j'aurais dû la modifier à chaque nouvelle façon de cibler.
+
+J'ai donc mis chaque façon de cibler dans sa propre classe : `WeakestTargeting`, `ClosestToTowerTargeting` et `ClosestToBaseTargeting`. Ces classes implémentent toutes l'interface `ITargetingStrategy`. La tour garde sa stratégie et lui demande simplement quelle cible attaquer, sans savoir comment elle la choisit.
+
+```csharp
+interface ITargetingStrategy
+{
+    string Name { get; }
+    Enemy SelectTarget(Tower tower, List<Enemy> candidates, Game game);
+}
+```
+
+Pour changer de stratégie en cours de partie, il suffit de remplacer l'objet dans la propriété `Targeting` de la tour. Pour en ajouter une, il suffit d'écrire une nouvelle classe, sans toucher aux tours et un bouton dans l'interface pour la proposer au joueur.
+
+### 6.2 Factory
+
+Le `WaveManager` ne connaît que le nom des ennemis, lu dans le fichier de vagues, et `MainWindow` doit afficher un bouton pour chaque tour. Si ces classes créaient elles-mêmes les objets avec `new`, elles devraient connaître toutes les classes concrètes.
+
+J'ai donc confié la création des objets à des fabriques :
+
+- `EnemyFactory` crée un ennemi à partir de son nom ;
+- chaque tour a sa fabrique qui implémente `ITowerFactory`, et `TowerCatalog` les regroupe ;
+- `GameFactory` assemble une partie complète : carte, chemin, vagues et base.
+
+```csharp
+interface ITowerFactory
+{
+    Tower Create(int x, int y);
+}
+```
+
+La création se fait ainsi à un seul endroit. `MainWindow` crée les boutons d'achat à partir du catalogue, sans connaître les tours. Pour ajouter une tour, je n'ai donc pas besoin de modifier l'interface il suffit d'écrire la classe, sa fabrique, et d'ajouter celle-ci à TowerCatalog.
